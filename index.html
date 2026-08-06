@@ -62,7 +62,7 @@
       margin: 0 auto;
     }
 
-    /* Clean card with soft rounded corners and smooth shadow */
+    /* Clean card with soft rounded corners */
     .card-frame {
       background: var(--card-bg);
       padding: 3.5rem 4rem;
@@ -150,13 +150,14 @@
       transform: translateY(-2px);
     }
 
-    /* Tabs Bar */
+    /* Tabs Bar & Interactive 3D Buttons */
     .tabs-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
       justify-content: center;
       margin-bottom: 2rem;
+      perspective: 1000px; /* Perspective for button tilt */
     }
 
     .tab-btn {
@@ -172,14 +173,18 @@
       font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.25s ease;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      
+      /* 3D Tilt properties for buttons */
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, background-color 0.25s ease, box-shadow 0.15s ease-out;
+      will-change: transform;
     }
 
     .tab-btn:hover {
       background-color: var(--accent-pink);
       color: #ffffff;
-      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
     }
 
     .tab-btn.active {
@@ -372,16 +377,16 @@
 
     <!-- Navigation Tabs -->
     <div class="tabs-nav">
-      <button class="tab-btn active" onclick="openTab('experience')">
+      <button class="tab-btn active" onclick="openTab('experience', event)">
         <i class="fa-solid fa-graduation-cap"></i> Academic Background
       </button>
-      <button class="tab-btn" onclick="openTab('projects')">
+      <button class="tab-btn" onclick="openTab('projects', event)">
         <i class="fa-solid fa-diagram-project"></i> Projects
       </button>
-      <button class="tab-btn" onclick="openTab('journals')">
+      <button class="tab-btn" onclick="openTab('journals', event)">
         <i class="fa-solid fa-book-bookmark"></i> Journals
       </button>
-      <button class="tab-btn" onclick="openTab('conferences')">
+      <button class="tab-btn" onclick="openTab('conferences', event)">
         <i class="fa-solid fa-users-rectangle"></i> Conferences
       </button>
     </div>
@@ -484,18 +489,47 @@
   </div>
 
   <script>
-    function openTab(tabId) {
-      // Hide all tab content
+    // Tab Switching Logic
+    function openTab(tabId, evt) {
       const contents = document.querySelectorAll('.tab-content');
       contents.forEach(content => content.classList.remove('active'));
 
-      // Deactivate all tab buttons
       const buttons = document.querySelectorAll('.tab-btn');
       buttons.forEach(btn => btn.classList.remove('active'));
 
-      // Show current tab & activate button
       document.getElementById(tabId).classList.add('active');
-      event.currentTarget.classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // Interactive 3D Tilt Effect applied EXCLUSIVELY to Tab Buttons
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('mousemove', handleBtnMouseMove);
+      btn.addEventListener('mouseleave', handleBtnMouseLeave);
+    });
+
+    function handleBtnMouseMove(e) {
+      const btn = e.currentTarget;
+      const rect = btn.getBoundingClientRect();
+
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const maxTilt = 12; // Maximum tilt angle for small buttons
+
+      const rotateX = ((y - centerY) / centerY) * -maxTilt;
+      const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+      btn.style.transform = `perspective(500px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.05, 1.05, 1.05)`;
+    }
+
+    function handleBtnMouseLeave(e) {
+      const btn = e.currentTarget;
+      btn.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
     }
   </script>
 
