@@ -1,31 +1,33 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perfil Académico & Investigador</title>
+  <title>Alicia Mora | Academic & Researcher Profile</title>
   
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-primary: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-hover: #26354a;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --accent-purple: #a855f7;
-      --accent-green: #34d399;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-serif: 'Merriweather', Georgia, serif;
+      /* Palette requested */
+      --pink-stripe: #DE7DA1;
+      --red-stripe: #B24A4F;
+      --card-bg: #D6D2C6;
+      --text-main: #3D3D5B;
+      
+      /* Harmonized accent colors */
+      --accent-pink: #C55178;
+      --accent-red: #8B3237;
+      --text-muted: #5A5A7A;
+      --card-border: #C8C3B5;
+      
+      --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-heading: 'Space Grotesk', system-ui, sans-serif;
     }
 
     * {
@@ -39,509 +41,463 @@
     }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-primary);
+      font-family: var(--font-main);
       color: var(--text-main);
       line-height: 1.7;
-      padding-bottom: 4rem;
+      padding: 2.5rem 1.5rem 5rem 1.5rem;
+      
+      /* Vertical pink & red striped background */
+      background: repeating-linear-gradient(
+        90deg,
+        var(--pink-stripe),
+        var(--pink-stripe) 35px,
+        var(--red-stripe) 35px,
+        var(--red-stripe) 70px
+      );
+      background-attachment: fixed;
     }
 
-    /* Container Principal */
     .container {
-      max-width: 1050px;
+      max-width: 1250px;
       margin: 0 auto;
-      padding: 0 1.5rem;
     }
 
-    /* Header / Hero Section */
-    header {
-      padding: 4rem 0 3rem;
-      border-bottom: 1px solid var(--border-color);
+    /* Clean card with soft rounded corners and smooth shadow */
+    .card-frame {
+      background: var(--card-bg);
+      padding: 3.5rem 4rem;
+      margin-bottom: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+      position: relative;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
+    /* Header / Bio Section */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
+      gap: 2rem;
     }
 
     @media (min-width: 768px) {
-      .hero-grid {
-        grid-template-columns: 240px 1fr;
+      .profile-header {
+        flex-direction: row;
+        text-align: left;
       }
     }
 
-    .profile-avatar {
-      width: 180px;
-      height: 180px;
+    .avatar {
+      width: 160px;
+      height: 160px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-purple));
+      background: var(--pink-stripe);
+      border: 4px solid var(--accent-red);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 4.5rem;
-      color: var(--bg-primary);
-      margin: 0 auto;
-      box-shadow: 0 0 30px var(--accent-glow);
-      border: 4px solid var(--bg-card);
+      color: var(--card-bg);
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 
-    .bio-header h1 {
-      font-family: var(--font-sans);
-      font-size: 2.5rem;
+    h1 {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      color: var(--accent-red);
+      margin-bottom: 0.2rem;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, #f8fafc 30%, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .bio-header .title {
-      font-size: 1.25rem;
-      color: var(--accent);
-      font-weight: 500;
+      color: var(--accent-pink);
       margin-bottom: 1rem;
     }
 
-    .bio-header p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
+    .bio-text {
+      font-size: 1.1rem;
+      color: var(--text-main);
       margin-bottom: 1.5rem;
-      font-family: var(--font-sans);
     }
 
+    /* Buttons & Links */
     .social-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .social-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      background-color: var(--bg-card);
-      color: var(--text-main);
+      padding: 0.55rem 1.25rem;
+      background-color: var(--accent-pink);
+      color: #ffffff;
       text-decoration: none;
-      border-radius: 0.5rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
       transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
     .social-btn:hover {
-      background-color: var(--accent);
-      color: var(--bg-primary);
+      background-color: var(--accent-red);
       transform: translateY(-2px);
     }
 
-    /* Layout Principal: Nav + Secciones */
-    .main-layout {
-      margin-top: 3rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-
-    @media (min-width: 900px) {
-      .main-layout {
-        grid-template-columns: 220px 1fr;
-      }
-    }
-
-    /* Navegación Lateral (Sticky) */
-    nav.sticky-nav {
-      position: sticky;
-      top: 2rem;
-      height: fit-content;
-    }
-
-    .nav-links {
-      list-style: none;
+    /* Tabs Bar */
+    .tabs-nav {
       display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
     }
 
-    .nav-links a {
-      display: flex;
+    .tab-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
-      border-radius: 0.5rem;
-      transition: all 0.2s ease;
+      gap: 0.6rem;
+      padding: 0.85rem 1.6rem;
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 2px solid var(--accent-pink);
+      border-radius: 50px;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
     }
 
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--accent);
-      background-color: var(--bg-card);
+    .tab-btn:hover {
+      background-color: var(--accent-pink);
+      color: #ffffff;
+      transform: translateY(-2px);
     }
 
-    /* Secciones */
-    section {
-      margin-bottom: 3.5rem;
+    .tab-btn.active {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      border-color: var(--accent-red);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .section-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
+      font-family: var(--font-heading);
+      font-size: 1.9rem;
+      color: var(--accent-red);
+      margin-bottom: 1.8rem;
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      color: var(--text-main);
-      border-bottom: 2px solid var(--border-color);
+      border-bottom: 3px wavy var(--accent-pink);
       padding-bottom: 0.5rem;
     }
 
-    .section-title i {
-      color: var(--accent);
+    /* Inner Item Cards */
+    .item-card {
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 16px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.3rem;
+      border-left: 5px solid var(--accent-red);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    /* Tarjetas de Proyectos */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
+    .item-card:hover {
+      transform: translateX(5px);
+      background: rgba(255, 255, 255, 0.75);
     }
 
-    .project-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .item-card.journal {
+      border-left-color: var(--accent-pink);
     }
 
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.4);
+    .item-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
     }
 
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+    .item-role {
+      font-weight: 600;
+      color: var(--accent-red);
+      font-size: 1rem;
       margin-bottom: 0.5rem;
     }
 
-    .project-title {
-      font-size: 1.2rem;
-      font-weight: 600;
+    .item-desc {
+      font-size: 1rem;
       color: var(--text-main);
+      margin-bottom: 0.85rem;
     }
 
-    .badge {
-      font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 1rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .badge-active {
-      background-color: rgba(52, 211, 153, 0.15);
-      color: var(--accent-green);
-      border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-
-    .badge-completed {
-      background-color: rgba(148, 163, 184, 0.15);
-      color: var(--text-muted);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-    }
-
-    .project-role {
-      font-size: 0.9rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-      font-weight: 500;
-    }
-
-    .project-desc {
-      color: var(--text-muted);
+    .item-authors {
       font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .project-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    /* Lista de Publicaciones */
-    .pub-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .pub-card {
-      background-color: var(--bg-card);
-      border-left: 4px solid var(--accent-purple);
-      border-top: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      border-radius: 0 0.75rem 0.75rem 0;
-      padding: 1.25rem 1.5rem;
-      transition: background-color 0.2s ease;
-    }
-
-    .pub-card.journal {
-      border-left-color: var(--accent);
-    }
-
-    .pub-card:hover {
-      background-color: var(--bg-card-hover);
-    }
-
-    .pub-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 0.4rem;
-      line-height: 1.4;
-    }
-
-    .pub-authors {
-      font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 0.4rem;
     }
 
-    .pub-authors .me {
-      color: var(--text-main);
-      font-weight: 600;
+    .item-authors strong {
+      color: var(--accent-red);
       text-decoration: underline;
-      text-decoration-color: var(--accent);
     }
 
-    .pub-venue {
-      font-size: 0.9rem;
+    .item-venue {
       font-style: italic;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--accent-pink);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
     }
 
-    .pub-links {
-      display: flex;
-      gap: 0.5rem;
+    .tag {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      background-color: var(--accent-pink);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
     }
 
-    .pub-link-btn {
-      font-size: 0.8rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.375rem;
-      background-color: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
+    .tag-active {
+      background-color: var(--accent-red);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: var(--card-bg);
+      border: 1px solid var(--accent-pink);
+      border-radius: 8px;
       text-decoration: none;
-      border: 1px solid var(--border-color);
       transition: all 0.2s ease;
     }
 
-    .pub-link-btn:hover {
-      color: var(--text-main);
-      border-color: var(--accent);
-      background-color: var(--accent-glow);
+    .btn-link:hover {
+      background-color: var(--accent-pink);
+      color: white;
+    }
+
+    /* Timeline for Academic Background */
+    .timeline-item {
+      position: relative;
+      padding-left: 1.8rem;
+      margin-bottom: 1.8rem;
+      border-left: 3px dashed var(--accent-pink);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 6px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--accent-red);
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding-top: 3rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border-color);
-      margin-top: 4rem;
+      margin-top: 2rem;
+      color: var(--card-bg);
+      font-weight: 600;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
     }
 
     footer a {
-      color: var(--accent);
-      text-decoration: none;
+      color: #ffffff;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- Header / Bio -->
-    <header id="about">
-      <div class="hero-grid">
-        <div class="profile-avatar">
+
+    <!-- Bio / Header Top Box -->
+    <header class="card-frame">
+      <div class="profile-header">
+        <div class="avatar">
           <i class="fa-solid fa-user-graduate"></i>
         </div>
-        <div class="bio-header">
-          <h1>Tu Nombre Completo</h1>
-          <div class="title">Investigador / Doctorando / Profesor</div>
-          <p>
-            Apasionado por la ciencia y la tecnología. Mi trabajo de investigación se centra en [Tu Área de Investigación, ej: Inteligencia Artificial / Biotecnología / Física Teórica]. Actualmente participo en proyectos orientados a resolver [problema clave o meta de tu investigación].
+        <div>
+          <h1>Alicia Mora</h1>
+          <div class="subtitle">Researcher & Academic</div>
+          <p class="bio-text">
+            Welcome to my personal site! I am a researcher specializing in [Your Research Area]. My work focuses on investigating and developing [brief summary of your core research focus].
           </p>
           <div class="social-links">
-            <a href="mailto:tu-email@ejemplo.com" class="social-btn"><i class="fa-solid fa-envelope"></i> Email</a>
+            <a href="mailto:your-email@example.com" class="social-btn"><i class="fa-solid fa-envelope"></i> Contact</a>
             <a href="https://scholar.google.com" target="_blank" class="social-btn"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a>
             <a href="https://orcid.org" target="_blank" class="social-btn"><i class="fa-brands fa-orcid"></i> ORCID</a>
-            <a href="https://github.com/tu-usuario" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
-            <a href="https://linkedin.com" target="_blank" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/aliciamora2" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Layout Principal -->
-    <div class="main-layout">
-      <!-- Navegación Sticky -->
-      <nav class="sticky-nav">
-        <ul class="nav-links">
-          <li><a href="#about" class="active"><i class="fa-solid fa-user"></i> Sobre mí</a></li>
-          <li><a href="#proyectos"><i class="fa-solid fa-diagram-project"></i> Proyectos</a></li>
-          <li><a href="#revistas"><i class="fa-solid fa-book-bookmark"></i> Revistas</a></li>
-          <li><a href="#conferencias"><i class="fa-solid fa-users-rectangle"></i> Conferencias</a></li>
-        </ul>
-      </nav>
-
-      <!-- Contenido Principal -->
-      <main>
-        
-        <!-- Sección Proyectos -->
-        <section id="proyectos">
-          <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Proyectos de Investigación</h2>
-          <div class="projects-grid">
-            
-            <!-- Proyecto 1 -->
-            <div class="project-card">
-              <div class="project-header">
-                <div class="project-title">Nombre del Proyecto Principal</div>
-                <span class="badge badge-active">En Curso</span>
-              </div>
-              <div class="project-role">Investigador Principal / Co-investigador • Financiado por [Entidad/Ministerio]</div>
-              <p class="project-desc">
-                Descripción breve del proyecto. Explica cuáles son las metas principales, la metodología aplicada y el impacto esperado en tu área de estudio.
-              </p>
-              <div class="project-meta">
-                <span><i class="fa-regular fa-calendar"></i> 2024 - Presente</span>
-                <span><i class="fa-solid fa-euro-sign"></i> Ref: PID2024-XXXXXX</span>
-              </div>
-            </div>
-
-            <!-- Proyecto 2 -->
-            <div class="project-card">
-              <div class="project-header">
-                <div class="project-title">Proyecto de Colaboración Internacional</div>
-                <span class="badge badge-completed">Finalizado</span>
-              </div>
-              <div class="project-role">Investigador Postdoctoral</div>
-              <p class="project-desc">
-                Investigación enfocada en el desarrollo de algoritmos/modelos para la optimización de procesos interdisciplinarios en colaboración con universidades europeas.
-              </p>
-              <div class="project-meta">
-                <span><i class="fa-regular fa-calendar"></i> 2022 - 2024</span>
-                <span><i class="fa-solid fa-building-columns"></i> Univ. de Ejemplo</span>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- Sección Publicaciones en Revistas -->
-        <section id="revistas">
-          <h2 class="section-title"><i class="fa-solid fa-book-bookmark"></i> Publicaciones en Revistas (Journals)</h2>
-          <div class="pub-list">
-            
-            <!-- Artículo Revista 1 -->
-            <div class="pub-card journal">
-              <div class="pub-title">Novel Approaches to Optimization and Data Analysis in Modern Science</div>
-              <div class="pub-authors"><span class="me">Tu Nombre</span>, Colaborador A, Colaborador B.</div>
-              <div class="pub-venue">Journal of High Impact Research, Vol. 42, pp. 115-128 (2025) — <strong style="color: #34d399;">Q1</strong></div>
-              <div class="pub-links">
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-file-pdf"></i> PDF</a>
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-link"></i> DOI: 10.1000/xyz123</a>
-                <a href="#" class="pub-link-btn"><i class="fa-brands fa-github"></i> Código</a>
-              </div>
-            </div>
-
-            <!-- Artículo Revista 2 -->
-            <div class="pub-card journal">
-              <div class="pub-title">Comparative Analysis of Advanced Frameworks for Academic Portfolios</div>
-              <div class="pub-authors">Colaborador C, <span class="me">Tu Nombre</span>.</div>
-              <div class="pub-venue">International Review of Science and Technology, 2024 — <strong style="color: #34d399;">Q2</strong></div>
-              <div class="pub-links">
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-file-pdf"></i> PDF</a>
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-link"></i> DOI: 10.1000/abc456</a>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- Sección Conferencias -->
-        <section id="conferencias">
-          <h2 class="section-title"><i class="fa-solid fa-users-rectangle"></i> Actas de Congresos y Conferencias</h2>
-          <div class="pub-list">
-            
-            <!-- Conferencia 1 -->
-            <div class="pub-card">
-              <div class="pub-title">Deep Dive into Modern Web Architectures for Researchers</div>
-              <div class="pub-authors"><span class="me">Tu Nombre</span>, Investigador Principal.</div>
-              <div class="pub-venue">IEEE International Conference on Computer Science (ICCS 2025), Madrid, España</div>
-              <div class="pub-links">
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-file-pdf"></i> Paper</a>
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-desktop"></i> Diapositivas</a>
-              </div>
-            </div>
-
-            <!-- Conferencia 2 -->
-            <div class="pub-card">
-              <div class="pub-title">Preliminary Results on Automated Profile Generation</div>
-              <div class="pub-authors">Colaborador A, <span class="me">Tu Nombre</span>.</div>
-              <div class="pub-venue">ACM Symposium on Applied Computing, 2024</div>
-              <div class="pub-links">
-                <a href="#" class="pub-link-btn"><i class="fa-solid fa-file-pdf"></i> Paper</a>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-      </main>
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="openTab('experience')">
+        <i class="fa-solid fa-graduation-cap"></i> Academic Background
+      </button>
+      <button class="tab-btn" onclick="openTab('projects')">
+        <i class="fa-solid fa-diagram-project"></i> Projects
+      </button>
+      <button class="tab-btn" onclick="openTab('journals')">
+        <i class="fa-solid fa-book-bookmark"></i> Journals
+      </button>
+      <button class="tab-btn" onclick="openTab('conferences')">
+        <i class="fa-solid fa-users-rectangle"></i> Conferences
+      </button>
     </div>
 
-    <!-- Footer -->
+    <!-- Tab 1: Academic Background -->
+    <div id="experience" class="tab-content active card-frame">
+      <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Academic Background</h2>
+      
+      <div class="timeline-item">
+        <div class="item-title">Ph.D. in [Your Field of Knowledge]</div>
+        <div class="item-role">Sample University • 2022 - Present</div>
+        <p class="item-desc">Research focused on [Dissertation title or main topic]. Supervised by [Advisor's Name].</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="item-title">M.Sc. in [Master's Program Title]</div>
+        <div class="item-role">Sample University • 2020 - 2021</div>
+        <p class="item-desc">Specialization in [Area]. Master's thesis awarded with Highest Honors.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="item-title">B.Sc. in [Degree Title]</div>
+        <div class="item-role">Sample University • 2016 - 2020</div>
+        <p class="item-desc">Undergraduate studies focused on [Core Field/Fundamentals].</p>
+      </div>
+    </div>
+
+    <!-- Tab 2: Projects -->
+    <div id="projects" class="tab-content card-frame">
+      <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Research Projects</h2>
+      
+      <div class="item-card">
+        <div class="item-title">
+          Main Research Project Title
+          <span class="tag tag-active">Ongoing</span>
+        </div>
+        <div class="item-role">Principal Investigator / Co-Investigator • Funded by [Funding Agency]</div>
+        <p class="item-desc">
+          Brief description of the research project. Outline the main methodology, key objectives, and scientific impact.
+        </p>
+        <a href="#" class="btn-link"><i class="fa-solid fa-circle-info"></i> More Details</a>
+      </div>
+
+      <div class="item-card">
+        <div class="item-title">
+          Secondary Research Project
+          <span class="tag">Completed</span>
+        </div>
+        <div class="item-role">Postdoctoral Researcher</div>
+        <p class="item-desc">
+          Analysis and deployment of novel frameworks in collaboration with international institutions.
+        </p>
+        <a href="#" class="btn-link"><i class="fa-solid fa-link"></i> Project Website</a>
+      </div>
+    </div>
+
+    <!-- Tab 3: Journal Publications -->
+    <div id="journals" class="tab-content card-frame">
+      <h2 class="section-title"><i class="fa-solid fa-book-bookmark"></i> Journal Publications</h2>
+
+      <div class="item-card journal">
+        <div class="item-title">Title of the Scientific Article Published in Journal</div>
+        <div class="item-authors"><strong>Alicia Mora</strong>, Co-author 1, Co-author 2</div>
+        <div class="item-venue">Journal of High Impact Research, Vol. 12, 2025 — <strong style="color: #34d399;">Q1</strong></div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="#" class="btn-link"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+          <a href="#" class="btn-link"><i class="fa-solid fa-link"></i> DOI</a>
+        </div>
+      </div>
+
+      <div class="item-card journal">
+        <div class="item-title">Second Featured Journal Publication</div>
+        <div class="item-authors">Co-author A, <strong>Alicia Mora</strong></div>
+        <div class="item-venue">International Review of Science and Technology, 2024 — <strong style="color: #34d399;">Q2</strong></div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="#" class="btn-link"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Conferences -->
+    <div id="conferences" class="tab-content card-frame">
+      <h2 class="section-title"><i class="fa-solid fa-users-rectangle"></i> Conference Proceedings</h2>
+
+      <div class="item-card">
+        <div class="item-title">Title of the Conference Paper or Presentation</div>
+        <div class="item-authors"><strong>Alicia Mora</strong>, Co-researcher B</div>
+        <div class="item-venue">International Conference on Specialty Field, Madrid, Spain (2025)</div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="#" class="btn-link"><i class="fa-solid fa-file-pdf"></i> Proceedings</a>
+          <a href="#" class="btn-link"><i class="fa-solid fa-desktop"></i> Slides</a>
+        </div>
+      </div>
+    </div>
+
     <footer>
-      <p>© 2026 Tu Nombre Completo • Alojado en <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+      <p>© 2026 Alicia Mora • Hosted on <a href="https://aliciamora2.github.io">aliciamora2.github.io</a></p>
     </footer>
+
   </div>
 
   <script>
-    // Resaltar elemento del menú activo según el scroll
-    const sections = document.querySelectorAll('section, header');
-    const navLi = document.querySelectorAll('.nav-links a');
+    function openTab(tabId) {
+      // Hide all tab content
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
 
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= (sectionTop - 150)) {
-          current = section.getAttribute('id');
-        }
-      });
+      // Deactivate all tab buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
 
-      navLi.forEach(a => {
-        a.classList.remove('active');
-        if (a.getAttribute('href') === `#${current}`) {
-          a.classList.add('active');
-        }
-      });
-    });
+      // Show current tab & activate button
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
   </script>
+
 </body>
 </html>
