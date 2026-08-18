@@ -57,8 +57,9 @@
       background-attachment: fixed;
     }
 
+    /* Container expanded to 1650px */
     .container {
-      max-width: 1250px;
+      max-width: 1650px;
       margin: 0 auto;
     }
 
@@ -263,7 +264,7 @@
       gap: 0.5rem;
     }
 
-    /* Inner Item Cards (All left borders styled uniformly with granate/accent-red) */
+    /* Inner Item Cards (Granate left border) */
     .item-card {
       background: rgba(255, 255, 255, 0.5);
       border-radius: 16px;
@@ -333,67 +334,216 @@
       background-color: var(--accent-red);
     }
 
-    /* Timeline for Academic Background & Experience */
-    .timeline-item {
-      position: relative;
-      padding-left: 1.8rem;
-      margin-bottom: 1.8rem;
-      border-left: 3px dashed var(--accent-pink);
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -9px;
-      top: 6px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background-color: var(--accent-red);
-    }
-
-    /* Nested Indented Sub-Timeline for Research Stays & Georgia Tech */
-    .nested-timeline {
-      margin-left: 1.5rem;
-      padding-left: 1.5rem;
-      border-left: 2px solid var(--accent-pink);
-      margin-top: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .nested-item {
-      position: relative;
-      margin-bottom: 1.2rem;
-      padding-left: 1rem;
-    }
-
-    .nested-item::before {
-      content: '';
-      position: absolute;
-      left: -1.85rem;
-      top: 8px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: var(--accent-pink);
-    }
-
-    .nested-title {
-      font-size: 1.05rem;
+    .teaching-badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      background-color: rgba(197, 81, 120, 0.15);
+      border: 1px solid var(--accent-pink);
+      color: var(--accent-red);
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--text-main);
+      border-radius: 6px;
+      margin-left: 0.3rem;
+      text-transform: uppercase;
     }
 
-    .nested-role {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--accent-pink);
-      margin-bottom: 0.3rem;
+    .teaching-list {
+      margin-top: 0.4rem;
+      padding-left: 1.2rem;
+      list-style-type: square;
     }
 
-    .nested-desc {
+    .teaching-list li {
+      margin-bottom: 0.25rem;
       font-size: 0.95rem;
+    }
+
+    /* Dual Column Layout for Academic Record with Central Timeline */
+    .academic-timeline-container {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    /* Header Titles for the Two Columns */
+    .columns-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .col-header-title {
+      width: 45%;
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--accent-pink);
+      padding-bottom: 0.5rem;
+    }
+
+    .col-header-left {
+      text-align: right;
+      justify-content: flex-end;
+    }
+
+    .col-header-right {
+      text-align: left;
+      justify-content: flex-start;
+      margin-left: auto;
+    }
+
+    /* The Central Vertical Timeline Bar */
+    .timeline-center-line {
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      bottom: 20px;
+      width: 4px;
+      background: repeating-linear-gradient(to bottom, var(--accent-pink), var(--accent-pink) 8px, transparent 8px, transparent 16px);
+      transform: translateX(-50%);
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .timeline-col-left,
+    .timeline-col-right {
+      width: 45%;
+    }
+
+    .timeline-col-left {
+      text-align: right;
+      padding-right: 2.5rem;
+    }
+
+    .timeline-col-right {
+      text-align: left;
+      padding-left: 2.5rem;
+      margin-left: auto;
+    }
+
+    .timeline-badge {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 2;
+      border: 3px solid var(--card-bg);
+      white-space: nowrap;
+    }
+
+    .nested-timeline-left {
+      margin-top: 1rem;
+      padding-right: 1rem;
+      border-right: 2px solid var(--accent-pink);
+    }
+
+    .stay-block {
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px dashed rgba(197, 81, 120, 0.3);
+    }
+
+    .stay-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Filter Controls inside Publications */
+    .filter-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--accent-red);
+      font-size: 0.95rem;
+      margin-right: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.6);
+      border: 2px solid var(--accent-pink);
       color: var(--text-main);
+      padding: 0.4rem 1.1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--accent-pink);
+      color: white;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-red);
+      color: white;
+      border-color: var(--accent-red);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive adjustments for mobile screens */
+    @media (max-width: 992px) {
+      .columns-header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .col-header-title {
+        width: 100%;
+        text-align: left !important;
+        justify-content: flex-start !important;
+      }
+      .timeline-center-line {
+        left: 20px;
+        top: 120px;
+      }
+      .timeline-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .timeline-col-left,
+      .timeline-col-right {
+        width: 100%;
+        padding-left: 3rem;
+        padding-right: 0;
+        text-align: left;
+      }
+      .timeline-badge {
+        left: 20px;
+        transform: none;
+      }
+      .nested-timeline-left {
+        padding-right: 0;
+        border-right: none;
+        padding-left: 1rem;
+        border-left: 2px solid var(--accent-pink);
+      }
     }
 
     /* Footer */
@@ -448,11 +598,11 @@
     <!-- Navigation Tabs -->
     <div class="tabs-nav">
       <button class="tab-btn active" onclick="openTab('experience', event)">
-        <i class="fa-solid fa-user-graduate"></i> Academic Record & PhD
+        <i class="fa-solid fa-user-graduate"></i> Academic Record
       </button>
 
-      <button class="tab-btn" onclick="openTab('awards', event)">
-        <i class="fa-solid fa-trophy"></i> Awards & Grants
+      <button class="tab-btn" onclick="openTab('publications', event)">
+        <i class="fa-solid fa-book-bookmark"></i> Publications
       </button>
 
       <button class="tab-btn" onclick="openTab('projects', event)">
@@ -462,388 +612,667 @@
       <button class="tab-btn" onclick="openTab('teaching', event)">
         <i class="fa-solid fa-bullhorn"></i> Teaching & Outreach
       </button>
-
-      <button class="tab-btn" onclick="openTab('journals', event)">
-        <i class="fa-solid fa-book-bookmark"></i> Journals
-      </button>
-
-      <button class="tab-btn" onclick="openTab('conferences', event)">
-        <i class="fa-solid fa-users-rectangle"></i> Conferences
-      </button>
     </div>
 
-    <!-- Tab 1: Academic Record & PhD -->
+    <!-- Tab 1: Academic Record (2-Column Layout with Central Timeline) -->
     <div id="experience" class="tab-content active card-frame">
-      <h2 class="section-title"><i class="fa-solid fa-user-graduate"></i> PhD Research & Academic Record</h2>
+      <h2 class="section-title"><i class="fa-solid fa-user-graduate"></i> Academic Journey & Achievements</h2>
       
-      <!-- Main PhD Block -->
-      <div class="timeline-item">
-        <div class="item-title">PhD in Electrical Engineering, Electronics and Automation</div>
-        <div class="item-role">Universidad Carlos III de Madrid • 2022 - Present</div>
-        <p class="item-desc">
-          <strong>Dissertation Title:</strong> <em>"Indoor Scene Understanding for Assistive Robots in Human-Populated Environments"</em><br>
-          Research focused on multi-layered mapping, scene understanding, and human-aware navigation for assistive robots in domestic settings.
-        </p>
+      <div class="academic-timeline-container">
+        <!-- Separate Column Titles -->
+        <div class="columns-header">
+          <div class="col-header-title col-header-left">
+            <i class="fa-solid fa-graduation-cap"></i> Academic Record
+          </div>
+          <div class="col-header-title col-header-right">
+            <i class="fa-solid fa-trophy"></i> Milestones & Research Background
+          </div>
+        </div>
 
-        <!-- Nested / Indented Research Stays under PhD -->
-        <div class="nested-timeline">
-          <div style="font-weight: 700; color: var(--accent-red); margin-bottom: 0.8rem; font-size: 0.95rem;">
-            <i class="fa-solid fa-plane-departure"></i> International Doctoral Research Stays:
+        <div class="timeline-center-line"></div>
+
+        <!-- Row 1: PhD -->
+        <div class="timeline-row">
+          <div class="timeline-col-left">
+            <div class="item-card">
+              <div class="item-title">PhD in Electrical Engineering, Electronics and Automation</div>
+              <div class="item-role">Universidad Carlos III de Madrid</div>
+              <p class="item-desc">
+                <strong>Dissertation Title:</strong> <em>"Indoor Scene Understanding for Assistive Robots in Human-Populated Environments"</em><br>
+                Research focused on multi-layered mapping, scene understanding, and human-aware navigation for assistive robots in domestic settings.
+              </p>
+              
+              <div class="nested-timeline-left">
+                <div style="font-weight: 700; color: var(--accent-red); margin-bottom: 0.8rem; font-size: 0.95rem;">
+                  <i class="fa-solid fa-plane-departure"></i> International Doctoral Research Stays:
+                </div>
+                
+                <div class="stay-block">
+                  <p class="nested-desc"><strong>KTH Royal Institute of Technology (Sweden)</strong></p>
+                  <p class="nested-desc" style="color: var(--accent-pink); font-weight: 600;">Robotics Perception and Learning Group • Sep. 2025 - Dec. 2025</p>
+                  <p class="nested-desc">Developed a feedback-driven decision-making framework using common-sense reasoning to adapt robot behavior to specific user preferences in domestic settings.</p>
+                </div>
+
+                <div class="stay-block">
+                  <p class="nested-desc"><strong>Università degli Studi di Napoli Federico II (Italy)</strong></p>
+                  <p class="nested-desc" style="color: var(--accent-pink); font-weight: 600;">Prisma Lab / Robotics Group • Sep. 2024 - Dec. 2024</p>
+                  <p class="nested-desc">Semantic navigation enhancement by incorporating attentional systems and evaluating object states and properties.</p>
+                </div>
+
+                <div class="stay-block">
+                  <p class="nested-desc"><strong>Gifu University (Japan)</strong></p>
+                  <p class="nested-desc" style="color: var(--accent-pink); font-weight: 600;">Tetsuya Mouri Laboratory, Dept. of Engineering Science • Oct. 2023 - Nov. 2023</p>
+                  <p class="nested-desc">Short-stay program on skeleton detection and pose retargeting from a 3D human skeleton to the HRP-4C humanoid robot.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="nested-item">
-            <div class="nested-title">KTH Royal Institute of Technology (Sweden)</div>
-            <div class="nested-role">Robotics Perception and Learning Group • Sep. 2025 - Dec. 2025</div>
-            <p class="nested-desc">Developed a feedback-driven decision-making framework using common-sense reasoning to adapt robot behavior to specific user preferences in domestic settings.</p>
+          <div class="timeline-badge">2022 - Present</div>
+
+          <div class="timeline-col-right">
+            <div class="item-card">
+              <div class="item-title">Grant for University Professor Training (FPU)</div>
+              <div class="item-role">Spanish Ministerio de Educación y Formación Profesional</div>
+              <p class="item-desc">National predoctoral grant (Ref: FPU21/00349) awarded by the Spanish Government (Dec. 2022 - Sep. 2026).</p>
+            </div>
+            <div class="item-card">
+              <div class="item-title">Predoctoral Research Contract (PIPF)</div>
+              <div class="item-role">Universidad Carlos III de Madrid</div>
+              <p class="item-desc">Predoctoral research staff contract at Department of Systems Engineering & Automation (Oct. 2022 - Nov. 2022).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Master's Degree -->
+        <div class="timeline-row">
+          <div class="timeline-col-left">
+            <div class="item-card">
+              <div class="item-title">Master's Degree in Robotics and Automation</div>
+              <div class="item-role">Universidad Carlos III de Madrid</div>
+              <p class="item-desc">Average Score: <strong>9.43 / 10</strong>. Specialization in mobile robot navigation, geometric mapping, and Fast Marching Square strategies.</p>
+            </div>
           </div>
 
-          <div class="nested-item">
-            <div class="nested-title">Università degli Studi di Napoli Federico II (Italy)</div>
-            <div class="nested-role">Prisma Lab / Robotics Group • Sep. 2024 - Dec. 2024</div>
-            <p class="nested-desc">Semantic navigation enhancement by incorporating attentional systems and evaluating object states and properties.</p>
+          <div class="timeline-badge">2020 - 2022</div>
+
+          <div class="timeline-col-right">
+            <div class="item-card">
+              <div class="item-title">Research Assistant</div>
+              <div class="item-role">Robotics Lab, Universidad Carlos III de Madrid • 2020 - 2022</div>
+              <p class="item-desc">Setting up a bimanipulator mobile robot. Geometric mapping, planning and navigation on mobile robots. Navigation and obstacle avoidance using Fast Marching Square and topo-geometric navigation strategies.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Bachelor's Degree -->
+        <div class="timeline-row">
+          <div class="timeline-col-left">
+            <div class="item-card">
+              <div class="item-title">Degree in Industrial Electronics and Automation Engineering</div>
+              <div class="item-role">Universidad Carlos III de Madrid</div>
+              <p class="item-desc">Average Score: <strong>8.47 / 10</strong>.</p>
+              
+              <div class="nested-timeline-left">
+                <div style="font-weight: 700; color: var(--accent-red); margin-bottom: 0.3rem; font-size: 0.95rem;">
+                  <i class="fa-solid fa-globe"></i> Study Abroad (2018 - 2019):
+                </div>
+                <p class="nested-desc"><strong>Georgia Institute of Technology (USA).</strong> Third year studied abroad. Conducted research at the Intelligent Vision & Automation Lab: worked on gait design for a snake robot and integration into a multi-robot team for exploration of unknown environments.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="nested-item">
-            <div class="nested-title">Gifu University (Japan)</div>
-            <div class="nested-role">Tetsuya Mouri Laboratory, Dept. of Engineering Science • Oct. 2023 - Nov. 2023</div>
-            <p class="nested-desc">Short-stay program on skeleton detection and pose retargeting from a 3D human skeleton to the HRP-4C humanoid robot.</p>
+          <div class="timeline-badge">2016 - 2020</div>
+
+          <div class="timeline-col-right">
+            <div class="item-card">
+              <div class="item-title">Extraordinary Award for Best Academic Record</div>
+              <div class="item-role">Universidad Carlos III de Madrid</div>
+              <p class="item-desc">Highest GPA in the Degree in Industrial Electronics and Automation Engineering (Class of 2016 - 2020).</p>
+            </div>
+            <div class="item-card">
+              <div class="item-title">Research Collaboration Scholarship</div>
+              <div class="item-role">Comunidad de Madrid</div>
+              <p class="item-desc">Departmental research collaboration at UC3M Robotics Lab (Oct. 2019 - Oct. 2020): Study of a multi-robot system for elderly people assistance. Voronoi diagrams for topo-geometric mapping.</p>
+            </div>
+            <div class="item-card">
+              <div class="item-title">Excellence Scholarships</div>
+              <div class="item-role">Comunidad de Madrid</div>
+              <p class="item-desc">Awarded for outstanding academic results during undergraduate studies (2016-2017 & 2019-2020).</p>
+            </div>
           </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tab 2: Publications (Unified with Triple Dynamic Filtering) -->
+    <div id="publications" class="tab-content card-frame">
+      <h2 class="section-title"><i class="fa-solid fa-book-bookmark"></i> Publications</h2>
+
+      <!-- Filtering Button Controls -->
+      <div style="background: rgba(255,255,255,0.4); padding: 1.2rem 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+        <!-- Filter Set 1: Venue Type -->
+        <div class="filter-group">
+          <span class="filter-label"><i class="fa-solid fa-filter"></i> Type:</span>
+          <button class="filter-btn active" onclick="setVenueFilter('all', this)">All Types</button>
+          <button class="filter-btn" onclick="setVenueFilter('journal', this)">Journals & Books</button>
+          <button class="filter-btn" onclick="setVenueFilter('conference', this)">Conferences</button>
+        </div>
+
+        <!-- Filter Set 2: Authorship Role -->
+        <div class="filter-group">
+          <span class="filter-label"><i class="fa-solid fa-user-pen"></i> Authorship:</span>
+          <button class="filter-btn active" onclick="setAuthorFilter('all', this)">All Publications</button>
+          <button class="filter-btn" onclick="setAuthorFilter('lead', this)">Lead / Main Author</button>
+          <button class="filter-btn" onclick="setAuthorFilter('coauthor', this)">Co-Author Contributions</button>
+        </div>
+
+        <!-- Filter Set 3: Scope / Location -->
+        <div class="filter-group">
+          <span class="filter-label"><i class="fa-solid fa-earth-americas"></i> Scope:</span>
+          <button class="filter-btn active" onclick="setScopeFilter('all', this)">All Locations</button>
+          <button class="filter-btn" onclick="setScopeFilter('international', this)">International</button>
+          <button class="filter-btn" onclick="setScopeFilter('national', this)">National (Spain)</button>
         </div>
       </div>
 
-      <h3 class="subsection-title"><i class="fa-solid fa-graduation-cap"></i> Past Academic Record</h3>
+      <!-- Journals & Books Section -->
+      <div id="section-journals" class="pub-section">
+        <h3 class="subsection-title"><i class="fa-solid fa-book-bookmark"></i> Journal Publications & Book Chapters</h3>
 
-      <div class="timeline-item">
-        <div class="item-title">Master's Degree in Robotics and Automation</div>
-        <div class="item-role">Universidad Carlos III de Madrid • 2020 - 2022</div>
-        <p class="item-desc">Average Score: <strong>9.43 / 10</strong>. Specialization in mobile robot navigation, geometric mapping, and Fast Marching Square strategies.</p>
+        <div class="item-card pub-item" data-venue="journal" data-author="lead" data-scope="international">
+          <div class="item-title">Object-aware semantic mapping using probability density functions for indoor relocalization and path planning</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Mendez, L. Moreno, R. Barber</div>
+          <div class="item-venue">Scientific Reports, Nature, vol. 16, no. 14, p. 9450, 2026</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1038/s41598-026-40498-3" target="_blank" rel="noopener noreferrer">10.1038/s41598-026-40498-3</a>
+  </div>
+        </div>
+        
+        <div class="item-card pub-item" data-venue="journal" data-author="coauthor" data-scope="international">
+          <div class="item-title">Advanced Environment Modelling Techniques for Mobile Manipulators</div>
+          <div class="item-authors">N. Fernandez, G. Espinoza, A. Mendez, A. Prados, <strong>A. Mora</strong>, R. Barber</div>
+          <div class="item-venue">Book Chapter in: <em>Current State and Future Perspective in Human-Robot Interaction</em>, IntechOpen, 2025</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.5772/intechopen.1008553" target="_blank" rel="noopener noreferrer">10.5772/intechopen.1008553</a>
+  </div>
+        </div>
       </div>
 
-      <div class="timeline-item">
-        <div class="item-title">Degree in Industrial Electronics and Automation Engineering</div>
-        <div class="item-role">Universidad Carlos III de Madrid • 2016 - 2020</div>
-        <p class="item-desc">Average Score: <strong>8.47 / 10</strong>. Awarded the Extraordinary Degree Award for the best academic record.</p>
+        <div class="item-card pub-item" data-venue="journal" data-author="lead" data-scope="international">
+          <div class="item-title">ADAM: a robotic companion for enhanced quality of life in aging populations</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Prados, A. Mendez, G. Espinoza, P. Gonzalez, B. Lopez, V. Muñoz, L. Moreno, S. Garrido, R. Barber</div>
+          <div class="item-venue">Frontiers in Neurorobotics, vol. 18, p. 1337608, 2024 — <strong style="color: #059669;">Q3</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.3389/fnbot.2024.1337608" target="_blank" rel="noopener noreferrer">10.3389/fnbot.2024.1337608</a>
+  </div>
+        </div>
 
-        <!-- Nested / Indented Georgia Tech Exchange under Degree -->
-        <div class="nested-timeline">
-          <div style="font-weight: 700; color: var(--accent-red); margin-bottom: 0.8rem; font-size: 0.95rem;">
-            <i class="fa-solid fa-globe"></i> International Study Abroad Program:
-          </div>
+        <div class="item-card pub-item" data-venue="journal" data-author="lead" data-scope="international">
+          <div class="item-title">Leveraging 3D Data for Whole Object Shape and Reflection Aware 2D Map Building</div>
+          <div class="item-authors"><strong>A. Mora</strong>, R. Barber, L. Moreno</div>
+          <div class="item-venue">IEEE Sensors Journal, vol. 24, pp. 21941-21948, 2023 — <strong style="color: #059669;">Q1</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/JSEN.2023.3321936" target="_blank" rel="noopener noreferrer">10.1109/JSEN.2023.3321936</a>
+  </div>
+        </div>
 
-          <div class="nested-item">
-            <div class="nested-title">Georgia Institute of Technology (Atlanta, USA)</div>
-            <div class="nested-role">Intelligent Vision and Automation Laboratory • 2018 - 2019</div>
-            <p class="nested-desc">Third year studied abroad. Gait design for a snake robot and integration into a multi-robot team for exploration of unknown environments.</p>
-          </div>
+        <div class="item-card pub-item" data-venue="journal" data-author="lead" data-scope="international">
+          <div class="item-title">Intensity-Based Identification of Reflective Surfaces for Occupancy Grid Map Modification</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Prados, P. Gonzalez, L. Moreno, R. Barber</div>
+          <div class="item-venue">IEEE Access, vol. 11, pp. 23517-23530, 2023 — <strong style="color: #059669;">Q2</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ACCESS.2023.3252909" target="_blank" rel="noopener noreferrer">10.1109/ACCESS.2023.3252909</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="journal" data-author="coauthor" data-scope="international">
+          <div class="item-title">Kinesthetic Learning Based on Fast Marching Square Method for Manipulation</div>
+          <div class="item-authors">A. Prados, <strong>A. Mora</strong>, B. López, J. Muñoz, S. Garrido, R. Barber</div>
+          <div class="item-venue">Applied Sciences, MDPI, vol. 13, p. 2028, 2023 — <strong style="color: #059669;">Q1</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.3390/app13042028" target="_blank" rel="noopener noreferrer">10.3390/app13042028</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="journal" data-author="lead" data-scope="international">
+          <div class="item-title">Sensor Fusion for Social Navigation on a Mobile Robot Based on Fast Marching Square and Gaussian Mixture Model</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Prados, A. Mendez, R. Barber, S. Garrido</div>
+          <div class="item-venue">Sensors, MDPI, vol. 22, p. 8728, 2022 — <strong style="color: #059669;">Q2</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.3390/s22228728" target="_blank" rel="noopener noreferrer">10.3390/s22228728</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="journal" data-author="coauthor" data-scope="international">
+          <div class="item-title">A Multirobot System in an Assisted Home Environment to Support the Elderly in Their Daily Lives</div>
+          <div class="item-authors">R. Barber, F. Ortiz, S. Garrido, F. Calatrava-Nicolas, <strong>A. Mora</strong>, A. Prados, J. Vera-Repullo, J. Roca-Gonzalez, I. Mendez, O. Martinez-Mozos</div>
+          <div class="item-venue">Sensors, MDPI, vol. 22, p. 7983, 2022 — <strong style="color: #059669;">Q2</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.3390/s22207983" target="_blank" rel="noopener noreferrer">10.3390/s22207983</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="journal" data-author="coauthor" data-scope="international">
+          <div class="item-title">Multi-LiDAR Mapping for Scene Segmentation in Indoor Environments for Mobile Robots</div>
+          <div class="item-authors">P. Gonzalez, <strong>A. Mora</strong>, S. Garrido, R. Barber, L. Moreno</div>
+          <div class="item-venue">Sensors, MDPI, vol. 22, p. 3690, 2022 — <strong style="color: #059669;">Q2</strong></div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.3390/s22103690" target="_blank" rel="noopener noreferrer">10.3390/s22103690</a>
+  </div>
+        </div>
+
+      <!-- Conferences Section -->
+      <div id="section-conferences" class="pub-section">
+        <h3 class="subsection-title"><i class="fa-solid fa-users-rectangle"></i> Conference Proceedings</h3>
+
+      <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">LLMs con razonamiento para tareas asistivas en entornos domésticos</div>
+          <div class="item-authors">F. Proctor, <strong>A. Mora</strong>, A. Prados, G. Espinoza, L. Moreno, S. Garrido</div>
+          <div class="item-venue">Simposio CEA de Robótica, Bioingeniería, Visión Artificial y Automática Marina 2026 </div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.64117/simposioscea.v2i2.210" target="_blank" rel="noopener noreferrer">10.64117/simposioscea.v2i2.210</a>
+  </div>
+        </div>
+        
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">Patrullaje y detección autónoma de caídas mediante el robot asistencial ADAM</div>
+          <div class="item-authors">L. Lishan, F. Proctor, <strong>A. Mora</strong>, A. Mendez, S. Garrido, R. Barber</div>
+          <div class="item-venue">Simposio CEA de Robótica, Bioingeniería, Visión Artificial y Automática Marina 2026 </div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.64117/simposioscea.v2i2.206" target="_blank" rel="noopener noreferrer">10.64117/simposioscea.v2i2.206</a>
+  </div>
+        </div>
+        
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Situated Intent Alignment for Grounded Goal Evaluation in Assistive Robots</div>
+          <div class="item-authors"><strong>A. Mora</strong>, G. Rauso, R. Caccavale, A. Finzi, R. Barber</div>
+          <div class="item-venue">35th IEEE International Conference on Robot and Human Interactive Communication (RO-MAN 2026) (in press)</div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Bridging Perception and User Needs: Semantic Mapping with Grounded Interpretation using a Dual-Embeddings Approach</div>
+          <div class="item-authors"><strong>A. Mora</strong>, R. Barber, S. Garrido, L. Moreno</div>
+          <div class="item-venue">2025 European Conference on Mobile Robots (ECMR), Padua, Italy, 2025</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ECMR65884.2025.11163253" target="_blank" rel="noopener noreferrer">10.1109/ECMR65884.2025.11163253</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">ADAMSim: PyBullet-Based Simulation Environment for Research on Domestic Mobile Manipulator Robots</div>
+          <div class="item-authors">A. Prados, G. Espinoza, A. Mendez, <strong>A. Mora</strong>, S. Garrido, R. Barber</div>
+          <div class="item-venue">XLVI Jornadas de Automática, Cartagena, Spain, 2025</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.17979/ja-cea.2025.46.12217 " target="_blank" rel="noopener noreferrer">10.17979/ja-cea.2025.46.12217 </a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="international">
+          <div class="item-title">Data Generation in Simulated Domestic Environments for Assistive Robots</div>
+          <div class="item-authors">N. Fernandez, G. Espinoza, A. Mendez, A. Prados, <strong>A. Mora</strong>, R. Barber</div>
+          <div class="item-venue">7th Iberian Robotics Conference (ROBOT 2024), Madrid, Spain, 2024</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ROBOT61475.2024.10797352" target="_blank" rel="noopener noreferrer">10.1109/ROBOT61475.2024.10797352</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">A ROS-Integrated Skeleton Detection Framework Enabling Human-Centered Robotic Applications</div>
+          <div class="item-authors"><strong>A. Mora</strong>, T. Ozeki, T. Mouri, R. Barber</div>
+          <div class="item-venue">24th IEEE International Conference on Autonomous Robot Systems and Competitions (ICARSC), Portugal, 2024</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ICARSC61747.2024.10535944" target="_blank" rel="noopener noreferrer">10.1109/ICARSC61747.2024.10535944</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="international">
+          <div class="item-title">Simulation of Randomly Generated Domestic Environments for Assistive Robotics</div>
+          <div class="item-authors">N. Fernandez, G. Espinoza, A. Mendez, <strong>A. Mora</strong>, R. Barber</div>
+          <div class="item-venue">24th IEEE International Conference on Autonomous Robot Systems and Competitions (ICARSC), Portugal, 2024</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ICARSC61747.2024.10535940" target="_blank" rel="noopener noreferrer">10.1109/ICARSC61747.2024.10535940</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">Plataforma educativa y de investigación con pinza paralela modular</div>
+          <div class="item-authors">G. Espinoza, N. Fernandez, <strong>A. Mora</strong>, A. Prados, L. Moreno, R. Barber</div>
+          <div class="item-venue">XLV Jornadas de Automática, Málaga, Spain, 2024</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.17979/ja-cea.2024.45.10783 " target="_blank" rel="noopener noreferrer">10.17979/ja-cea.2024.45.10783</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">Aprendizaje por demostración mediante datos sintéticos para tareas parametrizadas</div>
+          <div class="item-authors">A. Prados, <strong>A. Mora</strong>, A. Mendez, S. Garrido, R. Barber</div>
+          <div class="item-venue">XLV Jornadas de Automática, Málaga, Spain, 2024</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.17979/ja-cea.2024.45.10781" target="_blank" rel="noopener noreferrer">10.17979/ja-cea.2024.45.10781</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Evaluating Techniques for Accurate 3D Object Model Extraction Through Image-Based Deep Learning Object Detection and Point Cloud Segmentation</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Mendez, R. Barber</div>
+          <div class="item-venue">11th European Conference on Mobile Robots (ECMR), Coimbra, Portugal, 2023</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ECMR59166.2023.10256418" target="_blank" rel="noopener noreferrer">10.1109/ECMR59166.2023.10256418</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">Extracción de modelos 3D basado en CNN y nubes de puntos para mapeado</div>
+          <div class="item-authors">A. Mendez, <strong>A. Mora</strong>, R. Barber</div>
+          <div class="item-venue">XLIV Jornadas de Automática, Zaragoza, Spain, 2023</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.17979/spudc.9788497498609.655 " target="_blank" rel="noopener noreferrer">10.17979/spudc.9788497498609.655</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="international">
+          <div class="item-title">Graphic Interface Development for Teaching Robotics Related Computer Vision Techniques</div>
+          <div class="item-authors">A. Mendez, <strong>A. Mora</strong>, R. Barber</div>
+          <div class="item-venue">17th International Technology, Education and Development Conference (INTED2023), Valencia, Spain, 2023</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.21125/inted.2023.1206" target="_blank" rel="noopener noreferrer">10.21125/inted.2023.1206</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Segmenting Maps by Analyzing Free and Occupied Regions with Voronoi Diagrams</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Prados, R. Barber</div>
+          <div class="item-venue">19th International Conference on Informatics in Control, Automation and Robotics (ICINCO), Lisbon, Portugal, 2022</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.5220/0011141600003271" target="_blank" rel="noopener noreferrer">10.5220/0011141600003271</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Topo-Geometric Mapping Based on Voronoi Diagrams and Bounding Polygons</div>
+          <div class="item-authors"><strong>A. Mora</strong>, C. Gomez, A. Hernandez, R. Barber</div>
+          <div class="item-venue">18th IEEE International Conference on Control, Automation and Robotics (ICCAR), Xiamen, China, 2022</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.1109/ICCAR55106.2022.9782621" target="_blank" rel="noopener noreferrer">10.1109/ICCAR55106.2022.9782621</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="national">
+          <div class="item-title">Coordinación de niveles geométrico y topológico para el paso de puertas de un robot móvil bimanipulador</div>
+          <div class="item-authors"><strong>A. Mora</strong>, A. Prados, R. Barber, L. Moreno</div>
+          <div class="item-venue">XLIII Jornadas de Automática, Logroño, Spain, 2022</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.17979/spudc.9788497498418.0770 " target="_blank" rel="noopener noreferrer">10.17979/spudc.9788497498418.0770</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">Control de un brazo robótico de bajo coste mediante differential evolution</div>
+          <div class="item-authors">A. Prados, <strong>A. Mora</strong>, R. Barber, S. Garrido</div>
+          <div class="item-venue">XLIII Jornadas de Automática, Logroño, Spain, 2022</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.17979/spudc.9788497498418.0812 " target="_blank" rel="noopener noreferrer">10.17979/spudc.9788497498418.0812</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">HIMTAE: Sistema heterogéneo multirobot para ayuda de personas mayores en un ambiente asistido en el hogar</div>
+          <div class="item-authors">R. Barber, F. J. Ortiz, F. M. Calatrava, S. Garrido, L. Moreno, J. A. Vera, <strong>A. Mora</strong>, A. Prados, J. Roca, M. Jiménez, I. Mendez, C. Ruiz-Esteban, Ó. M. Mozos</div>
+          <div class="item-venue">Jornadas de Robótica, Educación y Bioingeniería, Málaga, Spain, 2022</div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Teaching Robot Planners Using a Practical Approach</div>
+          <div class="item-authors"><strong>A. Mora</strong>, R. Sánchez, R. Barber</div>
+          <div class="item-venue">15th International Technology, Education and Development Conference (INTED2021), Valencia, Spain, 2021</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.21125/inted.2021.0478" target="_blank" rel="noopener noreferrer">10.21125/inted.2021.0478</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="international">
+          <div class="item-title">Robotic Arm Platform Development for Educational Purposes</div>
+          <div class="item-authors">R. Sánchez, <strong>A. Mora</strong>, R. Barber</div>
+          <div class="item-venue">14th annual International Conference of Education, Research and Innovation (ICERI2021), Seville, Spain, 2021</div>
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/10.21125/iceri.2021.0375" target="_blank" rel="noopener noreferrer">10.21125/iceri.2021.0375</a>
+  </div>
+        </div>
+
+        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+          <div class="item-title">Marsupially-Aided Robotic Snake Exploration and Navigation of Cluttered Environments</div>
+          <div class="item-authors">A. Faché, N. Raphael, <strong>A. Mora</strong>, E. Prucka, J. Françolin, G. Duva, A. Allaire</div>
+          <div class="item-venue">Proceedings of the National Conference On Undergraduate Research (NCUR), Kennesaw, USA, 2019</div>
         </div>
       </div>
     </div>
 
-    <!-- Tab 2: Awards & Grants -->
-    <div id="awards" class="tab-content card-frame">
-      <h2 class="section-title"><i class="fa-solid fa-trophy"></i> Awards & Grants</h2>
+    <!-- Tab 3: Research Projects (Updated with Proper Title Casing and Formatting) -->
+<div id="projects" class="tab-content card-frame">
+  <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Funded Research Projects & Contracts</h2>
 
-      <div class="item-card">
-        <div class="item-title">Grant for University Professor Training (FPU)</div>
-        <div class="item-role">Spanish Ministerio de Educación y Formación Profesional • Dec. 2022 - Sep. 2026</div>
-        <p class="item-desc">National predoctoral grant (Ref: FPU21/00349) awarded by the Spanish Government.</p>
-      </div>
+  <!-- Project 1: AMME -->
+  <div class="item-card">
+    <div class="item-title">AMME: Advanced Mobile Manipulator for the Assistance of Elderly People</div>
+    <div class="item-role">Project Type: National Project • Code: PID2022-139227OB-I00</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 01/09/2023 – 31/08/2026<br>
+      <strong>Funding Entity:</strong> State Research Agency (Agencia Estatal de Investigación - Ministerio de Ciencia, Innovación y Universidades, Gobierno de España)
+    </p>
+  </div>
 
-      <div class="item-card">
-        <div class="item-title">Predoctoral Research Contract (PIPF)</div>
-        <div class="item-role">Universidad Carlos III de Madrid • Oct. 2022 - Nov. 2022</div>
-        <p class="item-desc">Predoctoral research contract at the Department of Systems Engineering and Automation.</p>
-      </div>
-      
-      <div class="item-card">
-        <div class="item-title">Research Collaboration Scholarship in University Departments</div>
-        <div class="item-role">Comunidad de Madrid • Oct. 2019 - Oct. 2020</div>
-        <p class="item-desc">Research collaboration grant performed at the Robotics Lab, Department of Systems Engineering and Automation, Universidad Carlos III de Madrid.</p>
-      </div>
-      
-      <div class="item-card">
-        <div class="item-title">Extraordinary Award for Best Academic Record</div>
-        <div class="item-role">Universidad Carlos III de Madrid • Class of 2016 - 2020</div>
-        <p class="item-desc">Recognized for achieving the highest GPA in the Degree in Industrial Electronics and Automation Engineering.</p>
-      </div>
-      
-      <div class="item-card">
-        <div class="item-title">Excellence Scholarships</div>
-        <div class="item-role">Comunidad de Madrid • 2016 - 2017 & 2019 - 2020</div>
-        <p class="item-desc">Scholarships awarded for achieving outstanding academic results during undergraduate studies.</p>
-      </div>
-    </div>
+  <!-- Project 2: HEROITEA -->
+  <div class="item-card">
+    <div class="item-title">HEROITEA: Heterogeneous Intelligent Multi-Robot Team for Assistance of Elderly People</div>
+    <div class="item-role">Project Type: National Project • Code: RTI2018-095599-B-C21</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 01/01/2019 – 30/09/2022<br>
+      <strong>Funding Entity:</strong> Ministry of Economy and Competitiveness (Ministerio de Economía y Competitividad, Gobierno de España)
+    </p>
+  </div>
 
-    <!-- Tab 3: Research Projects -->
-    <div id="projects" class="tab-content card-frame">
-      <h2 class="section-title"><i class="fa-solid fa-diagram-project"></i> Funded Research Projects</h2>
-      
-      <div class="item-card">
-        <div class="item-title">
-          AMME: Advanced Mobile Manipulator for the Assistance of Elderly People
-          <span class="tag tag-active">2023 - 2026</span>
-        </div>
-        <div class="item-role">PID2022-1392270B-100 National Project • Spanish Ministry of Science, Innovation and Universities</div>
-        <p class="item-desc"><strong>Role:</strong> Researcher • Semantic modeling and navigation for a dual-arm mobile robot serving aging populations in domestic environments.</p>
-      </div>
+  <!-- Project 3: RoboCity2030 -->
+  <div class="item-card">
+    <div class="item-title">RoboCity2030-DIH-CM: Madrid Robotics Digital Innovation Hub</div>
+    <div class="item-role">Project Type: Regional Project (Proyecto Regional) • Code: 2019/00148/001 (S2018/NMT-4331)</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 01/01/2019 – 30/04/2023<br>
+      <strong>Funding Entity:</strong> Regional Ministry of Education and Research (Comunidad de Madrid)
+    </p>
+  </div>
 
-      <div class="item-card">
-        <div class="item-title">
-          RoboCity2030-DIH-CM: Madrid Robotics Digital Innovation Hub
-          <span class="tag">2019 - 2023</span>
-        </div>
-        <div class="item-role">S2018/NMT-4331 Regional Project • Comunidad de Madrid</div>
-        <p class="item-desc"><strong>Role:</strong> Researcher • Development of planning and navigation tasks for mobile platforms across regional robotics initiatives.</p>
-      </div>
+  <!-- Project 4: Drones Gesnaer -->
+  <div class="item-card">
+    <div class="item-title">New Fully Customized Parcel Delivery System Using Smart Drone Receivers in Urban Environments (Nuevo sistema de entrega de paquetería totalmente individualizado mediante recepcionador inteligente de drones en entornos urbanos)</div>
+    <div class="item-role">Project Type: Article 60 (Artículo 60) • Code: 2024/00645/001</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 26/11/2024 – 25/11/2026<br>
+      <strong>Funding Entity:</strong> Gesnaer Consulting S.L.N.E.
+    </p>
+  </div>
 
-      <div class="item-card">
-        <div class="item-title">
-          HEROITEA: Heterogeneous Intelligent Multi-Robot Team for Assistance of Elderly People
-          <span class="tag">2019 - 2022</span>
-        </div>
-        <div class="item-role">RTI2018-095599-B-C21 National Project • Spanish Ministry of Economy and Competitiveness</div>
-        <p class="item-desc"><strong>Role:</strong> Researcher • Mapping and navigation for dual-arm mobile robots and multi-robot systems in assisted living environments.</p>
-      </div>
-    </div>
+  <!-- Project 5: Evaluación 2026 -->
+  <div class="item-card">
+    <div class="item-title">Assessment of Digitalization Projects for Madrid SMEs 2026 (Evaluación de proyectos de digitalización de la PYME madrileña 2026)</div>
+    <div class="item-role">Project Type: Article 60 (Artículo 60) • Code: 2026/00159/001</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 26/01/2026 – 31/12/2026<br>
+      <strong>Funding Entity:</strong> Regional Ministry of Economy, Finance and Employment (Consejería de Economía, Hacienda y Empleo, Comunidad de Madrid)
+    </p>
+  </div>
+
+  <!-- Project 6: Evaluación 2025 -->
+  <div class="item-card">
+    <div class="item-title">Assessment of Digitalization Projects for Madrid SMEs 2025 (Evaluación de proyectos de digitalización de la PYME madrileña 2025)</div>
+    <div class="item-role">Project Type: Article 60 (Artículo 60) • Code: 2025/00229/001</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 07/02/2025 – 30/12/2025<br>
+      <strong>Funding Entity:</strong> Regional Ministry of Economy, Finance and Employment (Consejería de Economía, Hacienda y Empleo, Comunidad de Madrid)
+    </p>
+  </div>
+
+  <!-- Project 7: Evaluación 2024 -->
+  <div class="item-card">
+    <div class="item-title">Assessment of Digitalization Projects for Madrid SMEs 2024 (Evaluación de proyectos de digitalización de la PYME madrileña 2024)</div>
+    <div class="item-role">Project Type: Article 60 (Artículo 60) • Code: 2024/00133/001</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 13/02/2024 – 13/02/2025<br>
+      <strong>Funding Entity:</strong> Regional Ministry of Economy, Finance and Employment (Consejería de Economía, Hacienda y Empleo, Comunidad de Madrid)
+    </p>
+  </div>
+
+  <!-- Project 8: Evaluación 2023 -->
+  <div class="item-card">
+    <div class="item-title">Assessment of Digitalization Projects for Madrid SMEs 2023 (Evaluación de proyectos de digitalización de la PYME madrileña 2023)</div>
+    <div class="item-role">Project Type: Article 60 (Artículo 60) • Code: 2023/00095/001</div>
+    <p class="item-desc">
+      <strong>Role:</strong> Researcher (Research Team Member)<br>
+      <strong>Timeline:</strong> 23/02/2023 – 31/12/2023<br>
+      <strong>Funding Entity:</strong> Regional Ministry of Economy, Finance and Employment (Consejería de Economía, Hacienda y Empleo, Comunidad de Madrid)
+    </p>
+  </div>
+</div>
 
     <!-- Tab 4: Teaching & Science Outreach -->
     <div id="teaching" class="tab-content card-frame">
       <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> Teaching Experience</h2>
       <p class="bio-text" style="margin-bottom: 1.5rem;">
-        Department of Systems Engineering and Automation, Universidad Carlos III de Madrid.
+        Department of Systems Engineering and Automation, Universidad Carlos III de Madrid (UC3M).
       </p>
 
+      <!-- Subsección 1: Bachelor's Degree Teaching -->
+      <h3 class="subsection-title"><i class="fa-solid fa-graduation-cap"></i> Bachelor's Degree Courses (Grado)</h3>
+
       <div class="item-card">
-        <div class="item-title">Industrial Automation (Automatización Industrial)</div>
-        <div class="item-role">Lab Instructor & Problem-Solving Session Lecturer • 2022 - 2025</div>
-        <p class="item-desc">
-          • Problem-solving lectures (21h in 2025, 21h in 2024, 23h in 2023)<br>
-          • Laboratory practical sessions (8h in 2022/2023)
-        </p>
+        <div class="item-title">
+          Industrial Automation (Automatización Industrial)
+          <span class="teaching-badge">Bachelor's Degree</span>
+        </div>
+        <div class="item-role">PLC programming using Sequential Function Chart (SFC) and Ladder Diagram (LD).</div>
+        <p class="item-desc"><strong>Teaching Breakdown:</strong></p>
+        <ul class="teaching-list">
+          <li><strong>2025 - 2026:</strong> Problem-solving sessions (28.5h) — Taught in Spanish and English</li>
+          <li><strong>2024 - 2025:</strong> Problem-solving sessions (21h) — Taught in English</li>
+          <li><strong>2023 - 2024:</strong> Problem-solving sessions (21h) — Taught in English</li>
+          <li><strong>2022 - 2023:</strong> Problem-solving sessions (23h) & Lab practical sessions (8h) — Taught in English</li>
+        </ul>
       </div>
 
       <div class="item-card">
-        <div class="item-title">Control Engineering (Ingeniería de Control)</div>
-        <div class="item-role">Lab Instructor • 2022 - 2025</div>
-        <p class="item-desc">
-          • Laboratory practical sessions (8h in 2025, 16h in 2023/2024, 8h in 2022/2023)
-        </p>
+        <div class="item-title">
+          Mobile Manipulators
+          <span class="teaching-badge">Bachelor's Degree</span>
+        </div>
+        <div class="item-role">Fundamentals of modeling, planning, localization, and navigation for mobile robots. Practical navigation sessions in Webots simulation environment.</div>
+        <p class="item-desc"><strong>Teaching Breakdown:</strong></p>
+        <ul class="teaching-list">
+          <li><strong>2025 - 2026:</strong> Lectures and laboratory practical sessions (7h) — Taught in English</li>
+        </ul>
       </div>
 
       <div class="item-card">
-        <div class="item-title">Industrial Computer Science (Informática Industrial)</div>
-        <div class="item-role">Problem-Solving Session Lecturer • 2025</div>
-        <p class="item-desc">• Problem-solving lectures (21h in 2025)</p>
+        <div class="item-title">
+          Computing Systems I (Informática Industrial)
+          <span class="teaching-badge">Bachelor's Degree</span>
+        </div>
+        <div class="item-role">Object-Oriented Programming (OOP) in C++.</div>
+        <p class="item-desc"><strong>Teaching Breakdown:</strong></p>
+        <ul class="teaching-list">
+          <li><strong>2025 - 2026:</strong> Problem-solving sessions (21h) — Taught in Spanish</li>
+          <li><strong>2024 - 2025:</strong> Problem-solving sessions (21h) — Taught in Spanish</li>
+        </ul>
       </div>
 
       <div class="item-card">
-        <div class="item-title">Robotics (Robótica)</div>
-        <div class="item-role">Problem-Solving Session Lecturer • 2023 - 2024</div>
-        <p class="item-desc">• Problem-solving lectures (11h in 2023/2024)</p>
+        <div class="item-title">
+          Control Engineering (Ingeniería de Control)
+          <span class="teaching-badge">Bachelor's Degree</span>
+        </div>
+        <div class="item-role">System identification, root locus analysis, and PID controller design and tuning.</div>
+        <p class="item-desc"><strong>Teaching Breakdown:</strong></p>
+        <ul class="teaching-list">
+          <li><strong>2024 - 2025:</strong> Laboratory practical sessions (8h) — Taught in English</li>
+          <li><strong>2023 - 2024:</strong> Laboratory practical sessions (16h) — Taught in English</li>
+          <li><strong>2022 - 2023:</strong> Laboratory practical sessions (8h) — Taught in English</li>
+        </ul>
       </div>
 
-      <h2 class="section-title" style="margin-top: 2.5rem;"><i class="fa-solid fa-bullhorn"></i> Science Outreach & Talks</h2>
+      <div class="item-card">
+        <div class="item-title">
+          Robotics (Robótica)
+          <span class="teaching-badge">Bachelor's Degree</span>
+        </div>
+        <div class="item-role">Sensors, actuators, forward and inverse kinematic models, and industrial robot programming in RAPID (ABB).</div>
+        <p class="item-desc"><strong>Teaching Breakdown:</strong></p>
+        <ul class="teaching-list">
+          <li><strong>2023 - 2024:</strong> Problem-solving sessions (11h) — Taught in English</li>
+        </ul>
+      </div>
+
+      <!-- Subsección 2: Master's Degree Teaching -->
+      <h3 class="subsection-title" style="margin-top: 2.2rem;"><i class="fa-solid fa-user-graduate"></i> Master's Degree Courses (Máster)</h3>
 
       <div class="item-card">
-        <div class="item-title">"How to turn my vacuum cleaner into R2D2?" ("¿Cómo convertir mi aspiradora en R2D2?")</div>
-        <div class="item-role">European Robotics Week (ERW 2022) • Nov. 29, 2022</div>
-        <p class="item-desc">Keynote talk delivered to high school students at IES Leonardo da Vinci (Majadahonda, Madrid).</p>
+        <div class="item-title">
+          Mobile Robots (Robots Móviles)
+          <span class="teaching-badge">Master's Degree</span>
+        </div>
+        <div class="item-role">Hands-on application of Robot Operating System (ROS) for 2D exploration, mapping, path planning, and autonomous navigation in Gazebo simulated environments.</div>
+        <p class="item-desc"><strong>Teaching Breakdown:</strong></p>
+        <ul class="teaching-list">
+          <li><strong>2025 - 2026:</strong> Laboratory practical sessions (4h) — Taught in Spanish</li>
+          <li><strong>2024 - 2025:</strong> Laboratory practical sessions (4h) — Taught in Spanish</li>
+          <li><strong>2023 - 2024:</strong> Laboratory practical sessions (4h) — Taught in Spanish</li>
+          <li><strong>2022 - 2023:</strong> Laboratory practical sessions (4h) — Taught in Spanish</li>
+        </ul>
+      </div>
+
+      <!-- Outreach and Media Section -->
+      <h2 class="section-title" style="margin-top: 2.8rem;"><i class="fa-solid fa-bullhorn"></i> Science Outreach & Media</h2>
+
+      <div class="item-card">
+        <div class="item-title">Radio Interview: Cadena SER Madrid Sur</div>
+        <div class="item-role">Radio Interview • May 6, 2026</div>
+        <p class="item-desc"><em>"Así es ADAM, el robot de Leganés de la UC3M que aprende de los humanos a poner la mesa"</em>. Interview discussing assistive domestic robotics developments at UC3M.</p>
+      </div>
+
+      <div class="item-card">
+        <div class="item-title">XV Feria Madrid es Ciencia (Madrid Science Fair)</div>
+        <div class="item-role">Speaker & Workshop Lead (UC3M) • March 19, 2026 (~9 hours)</div>
+        <p class="item-desc">Workshop instructor in the science outreach activity <em>"Compite contra nuestros robots"</em> organized by Universidad Carlos III de Madrid.</p>
+      </div>
+
+      <div class="item-card">
+        <div class="item-title">Television Interview: Telemadrid</div>
+        <div class="item-role">TV News Feature • February 12, 2026</div>
+        <p class="item-desc"><em>"La Universidad Carlos III crea Adam, un robot para ayudar a los mayores"</em>. Broadcast coverage presenting the mobile assistive robot ADAM and its capabilities in domestic environments.</p>
       </div>
 
       <div class="item-card">
         <div class="item-title">Guided Lab Visit: "Come and meet our robots!" ("¡Ven a conocer a nuestros robots!")</div>
         <div class="item-role">Madrid Science and Innovation Week 2023 • Oct. 11, 2023</div>
-        <p class="item-desc">Live demonstrations and interactive guided laboratory tours at UC3M Robotics Lab for the general public.</p>
+        <p class="item-desc">Live demonstration and interactive guided laboratory tour at UC3M Robotics Lab for the general public.</p>
+      </div>
+
+      <div class="item-card">
+        <div class="item-title">"How to turn my vacuum cleaner into R2D2?" ("¿Cómo convertir mi aspiradora en R2D2?")</div>
+        <div class="item-role">European Robotics Week (ERW 2022) • Nov. 29, 2022</div>
+        <p class="item-desc">Interactive talk on mobile robotics delivered to high school students at IES Leonardo da Vinci (Majadahonda, Madrid).</p>
       </div>
 
       <div class="item-card">
         <div class="item-title">Guided Lab Visit: "Robots for Everyone" ("Robots para todos")</div>
         <div class="item-role">Madrid Science and Innovation Week 2022 • Nov. 11, 2022</div>
-        <p class="item-desc">Interactive session showcasing assistive mobile manipulation robots at UC3M Robotics Lab.</p>
-      </div>
-    </div>
-
-    <!-- Tab 5: Journal Publications -->
-    <div id="journals" class="tab-content card-frame">
-      <h2 class="section-title"><i class="fa-solid fa-book-bookmark"></i> Journal Publications & Book Chapters</h2>
-
-      <div class="item-card">
-        <div class="item-title">Object-aware semantic mapping using probability density functions for indoor relocalization and path planning</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Mendez, L. Moreno, R. Barber</div>
-        <div class="item-venue">Scientific Reports, Nature, vol. 16, no. 14, p. 9450, 2026</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">ADAM: a robotic companion for enhanced quality of life in aging populations</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Prados, A. Mendez, G. Espinoza, P. Gonzalez, B. Lopez, V. Muñoz, L. Moreno, S. Garrido, R. Barber</div>
-        <div class="item-venue">Frontiers in Neurorobotics, vol. 18, p. 1337608, 2024 — <strong style="color: #059669;">Q3</strong></div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Leveraging 3D Data for Whole Object Shape and Reflection Aware 2D Map Building</div>
-        <div class="item-authors"><strong>A. Mora</strong>, R. Barber, L. Moreno</div>
-        <div class="item-venue">IEEE Sensors Journal, vol. 24, pp. 21941-21948, 2023 — <strong style="color: #059669;">Q1</strong></div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Intensity-Based Identification of Reflective Surfaces for Occupancy Grid Map Modification</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Prados, P. Gonzalez, L. Moreno, R. Barber</div>
-        <div class="item-venue">IEEE Access, vol. 11, pp. 23517-23530, 2023 — <strong style="color: #059669;">Q2</strong></div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Kinesthetic Learning Based on Fast Marching Square Method for Manipulation</div>
-        <div class="item-authors">A. Prados, <strong>A. Mora</strong>, B. López, J. Muñoz, S. Garrido, R. Barber</div>
-        <div class="item-venue">Applied Sciences, MDPI, vol. 13, p. 2028, 2023</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Sensor Fusion for Social Navigation on a Mobile Robot Based on Fast Marching Square and Gaussian Mixture Model</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Prados, A. Mendez, R. Barber, S. Garrido</div>
-        <div class="item-venue">Sensors, MDPI, vol. 22, p. 8728, 2022 — <strong style="color: #059669;">Q2</strong></div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">A Multirobot System in an Assisted Home Environment to Support the Elderly in Their Daily Lives</div>
-        <div class="item-authors">R. Barber, F. Ortiz, S. Garrido, F. Calatrava-Nicolas, <strong>A. Mora</strong>, A. Prados, J. Vera-Repullo, J. Roca-Gonzalez, I. Mendez, O. Martinez-Mozos</div>
-        <div class="item-venue">Sensors, MDPI, vol. 22, p. 7983, 2022 — <strong style="color: #059669;">Q2</strong></div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Multi-LiDAR Mapping for Scene Segmentation in Indoor Environments for Mobile Robots</div>
-        <div class="item-authors">P. Gonzalez, <strong>A. Mora</strong>, S. Garrido, R. Barber, L. Moreno</div>
-        <div class="item-venue">Sensors, MDPI, vol. 22, p. 3690, 2022 — <strong style="color: #059669;">Q2</strong></div>
-      </div>
-
-      <h3 class="subsection-title"><i class="fa-solid fa-book"></i> Book Chapters</h3>
-
-      <div class="item-card">
-        <div class="item-title">Advanced Environment Modelling Techniques for Mobile Manipulators</div>
-        <div class="item-authors">N. Fernandez, G. Espinoza, A. Mendez, A. Prados, <strong>A. Mora</strong>, R. Barber</div>
-        <div class="item-venue">Book Chapter in: <em>Current State and Future Perspective in Human-Robot Interaction</em>, IntechOpen, 2025</div>
-      </div>
-    </div>
-
-    <!-- Tab 6: Conferences -->
-    <div id="conferences" class="tab-content card-frame">
-      <h2 class="section-title"><i class="fa-solid fa-users-rectangle"></i> Conference Proceedings & Papers</h2>
-
-      <h3 class="subsection-title"><i class="fa-solid fa-globe"></i> International Conferences</h3>
-
-      <div class="item-card">
-        <div class="item-title">Situated Intent Alignment for Grounded Goal Evaluation in Assistive Robots</div>
-        <div class="item-authors"><strong>A. Mora</strong>, G. Rauso, R. Caccavale, A. Finzi, R. Barber</div>
-        <div class="item-venue">35th IEEE International Conference on Robot and Human Interactive Communication (RO-MAN 2026) (in press)</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Bridging Perception and User Needs: Semantic Mapping with Grounded Interpretation using a Dual-Embeddings Approach</div>
-        <div class="item-authors"><strong>A. Mora</strong>, R. Barber, S. Garrido, L. Moreno</div>
-        <div class="item-venue">2025 European Conference on Mobile Robots (ECMR), Padua, Italy, 2025</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Data Generation in Simulated Domestic Environments for Assistive Robots</div>
-        <div class="item-authors">N. Fernandez, G. Espinoza, A. Mendez, A. Prados, <strong>A. Mora</strong>, R. Barber</div>
-        <div class="item-venue">7th Iberian Robotics Conference (ROBOT 2024), Madrid, Spain, 2024</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">A ROS-Integrated Skeleton Detection Framework Enabling Human-Centered Robotic Applications</div>
-        <div class="item-authors"><strong>A. Mora</strong>, T. Ozeki, T. Mouri, R. Barber</div>
-        <div class="item-venue">24th IEEE International Conference on Autonomous Robot Systems and Competitions (ICARSC), Portugal, 2024</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Simulation of Randomly Generated Domestic Environments for Assistive Robotics</div>
-        <div class="item-authors">N. Fernandez, G. Espinoza, A. Mendez, <strong>A. Mora</strong>, R. Barber</div>
-        <div class="item-venue">24th IEEE International Conference on Autonomous Robot Systems and Competitions (ICARSC), Portugal, 2024</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Evaluating Techniques for Accurate 3D Object Model Extraction Through Image-Based Deep Learning Object Detection and Point Cloud Segmentation</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Mendez, R. Barber</div>
-        <div class="item-venue">11th European Conference on Mobile Robots (ECMR), Coimbra, Portugal, 2023</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Graphic Interface Development for Teaching Robotics Related Computer Vision Techniques</div>
-        <div class="item-authors">A. Mendez, <strong>A. Mora</strong>, R. Barber</div>
-        <div class="item-venue">17th International Technology, Education and Development Conference (INTED2023), Valencia, Spain, 2023</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Segmenting Maps by Analyzing Free and Occupied Regions with Voronoi Diagrams</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Prados, R. Barber</div>
-        <div class="item-venue">19th International Conference on Informatics in Control, Automation and Robotics (ICINCO), Lisbon, Portugal, 2022</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Topo-Geometric Mapping Based on Voronoi Diagrams and Bounding Polygons</div>
-        <div class="item-authors"><strong>A. Mora</strong>, C. Gomez, A. Hernandez, R. Barber</div>
-        <div class="item-venue">18th IEEE International Conference on Control, Automation and Robotics (ICCAR), Xiamen, China, 2022</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Teaching Robot Planners Using a Practical Approach</div>
-        <div class="item-authors"><strong>A. Mora</strong>, R. Sánchez, R. Barber</div>
-        <div class="item-venue">15th International Technology, Education and Development Conference (INTED2021), Valencia, Spain, 2021</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Robotic Arm Platform Development for Educational Purposes</div>
-        <div class="item-authors">R. Sánchez, <strong>A. Mora</strong>, R. Barber</div>
-        <div class="item-venue">14th annual International Conference of Education, Research and Innovation (ICERI2021), Seville, Spain, 2021</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Marsupially-Aided Robotic Snake Exploration and Navigation of Cluttered Environments</div>
-        <div class="item-authors">A. Faché, N. Raphael, <strong>A. Mora</strong>, E. Prucka, J. Françolin, G. Duva, A. Allaire</div>
-        <div class="item-venue">Proceedings of the National Conference On Undergraduate Research (NCUR), Kennesaw, USA, 2019</div>
-      </div>
-
-      <h3 class="subsection-title"><i class="fa-solid fa-flag"></i> National Conferences</h3>
-
-      <div class="item-card">
-        <div class="item-title">ADAMSim: PyBullet-Based Simulation Environment for Research on Domestic Mobile Manipulator Robots</div>
-        <div class="item-authors">A. Prados, G. Espinoza, A. Mendez, <strong>A. Mora</strong>, S. Garrido, R. Barber</div>
-        <div class="item-venue">XLVI Jornadas de Automática, Cartagena, Spain, 2025</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Plataforma educativa y de investigación con pinza paralela modular</div>
-        <div class="item-authors">G. Espinoza, N. Fernandez, <strong>A. Mora</strong>, A. Prados, L. Moreno, R. Barber</div>
-        <div class="item-venue">XLV Jornadas de Automática, Málaga, Spain, 2024</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Aprendizaje por demostración mediante datos sintéticos para tareas parametrizadas</div>
-        <div class="item-authors">A. Prados, <strong>A. Mora</strong>, A. Mendez, S. Garrido, R. Barber</div>
-        <div class="item-venue">XLV Jornadas de Automática, Málaga, Spain, 2024</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Extracción de modelos 3D basado en CNN y nubes de puntos para mapeado</div>
-        <div class="item-authors">A. Mendez, <strong>A. Mora</strong>, R. Barber</div>
-        <div class="item-venue">XLIV Jornadas de Automática, Zaragoza, Spain, 2023</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Coordinación de niveles geométrico y topológico para el paso de puertas de un robot móvil bimanipulador</div>
-        <div class="item-authors"><strong>A. Mora</strong>, A. Prados, R. Barber, L. Moreno</div>
-        <div class="item-venue">XLIII Jornadas de Automática, Logroño, Spain, 2022</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">Control de un brazo robótico de bajo coste mediante differential evolution</div>
-        <div class="item-authors">A. Prados, <strong>A. Mora</strong>, R. Barber, S. Garrido</div>
-        <div class="item-venue">XLIII Jornadas de Automática, Logroño, Spain, 2022</div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-title">HIMTAE: Sistema heterogéneo multirobot para ayuda de personas mayores en un ambiente asistido en el hogar</div>
-        <div class="item-authors">R. Barber, F. J. Ortiz, F. M. Calatrava, S. Garrido, L. Moreno, J. A. Vera, <strong>A. Mora</strong>, A. Prados, J. Roca, M. Jiménez, I. Mendez, C. Ruiz-Esteban, Ó. M. Mozos</div>
-        <div class="item-venue">Jornadas de Robótica, Educación y Bioingeniería, Málaga, Spain, 2022</div>
+        <p class="item-desc">Live demonstration and interactive guided laboratory tour at UC3M Robotics Lab for the general public.</p>
       </div>
     </div>
 
@@ -895,6 +1324,70 @@
     function handleBtnMouseLeave(e) {
       const btn = e.currentTarget;
       btn.style.transform = 'perspective(500px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    }
+
+    // Triple Dynamic Publications Filtering Logic
+    let currentVenue = 'all';
+    let currentAuthor = 'all';
+    let currentScope = 'all';
+
+    function setVenueFilter(venue, btnElement) {
+      currentVenue = venue;
+      const parentGroup = btnElement.parentElement;
+      parentGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      applyPublicationFilters();
+    }
+
+    function setAuthorFilter(author, btnElement) {
+      currentAuthor = author;
+      const parentGroup = btnElement.parentElement;
+      parentGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      applyPublicationFilters();
+    }
+
+    function setScopeFilter(scope, btnElement) {
+      currentScope = scope;
+      const parentGroup = btnElement.parentElement;
+      parentGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+      applyPublicationFilters();
+    }
+
+    function applyPublicationFilters() {
+      const pubItems = document.querySelectorAll('.pub-item');
+      
+      pubItems.forEach(item => {
+        const itemVenue = item.getAttribute('data-venue');
+        const itemAuthor = item.getAttribute('data-author');
+        const itemScope = item.getAttribute('data-scope');
+
+        const matchVenue = (currentVenue === 'all') || (itemVenue === currentVenue);
+        const matchAuthor = (currentAuthor === 'all') || (itemAuthor === currentAuthor);
+        const matchScope = (currentScope === 'all') || (itemScope === currentScope);
+
+        if (matchVenue && matchAuthor && matchScope) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Manage section headers visibility when filtering by Venue Type
+      const sectionJournals = document.getElementById('section-journals');
+      const sectionConferences = document.getElementById('section-conferences');
+
+      if (currentVenue === 'journal') {
+        sectionJournals.style.display = 'block';
+        sectionConferences.style.display = 'none';
+      } else if (currentVenue === 'conference') {
+        sectionJournals.style.display = 'none';
+        sectionConferences.style.display = 'block';
+      } else {
+        sectionJournals.style.display = 'block';
+        sectionConferences.style.display = 'block';
+      }
     }
   </script>
 
