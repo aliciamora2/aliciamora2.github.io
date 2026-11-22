@@ -559,6 +559,71 @@
       color: #ffffff;
       text-decoration: underline;
     }
+
+    /* ===================== HOME: NEWS + OPEN SOURCE ===================== */
+    .home-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; }
+    @media (max-width: 992px) { .home-grid { grid-template-columns: 1fr; } }
+
+    .news-list { list-style: none; position: relative; padding-left: 1.6rem; }
+    .news-list::before { content: ""; position: absolute; left: 0.45rem; top: 0.4rem; bottom: 0.4rem; width: 2px; background: var(--card-border); }
+    .news-item { position: relative; background: rgba(255,255,255,0.5); border-radius: 16px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; transition: transform 0.2s ease, background 0.2s ease; }
+    .news-item:hover { background: rgba(255,255,255,0.7); transform: translateX(4px); }
+    .news-item::before { content: ""; position: absolute; left: -1.45rem; top: 1.35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-red); box-shadow: 0 0 0 4px var(--card-bg); }
+    .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; }
+    .news-date { font-family: var(--font-heading); font-weight: 700; color: var(--accent-red); font-size: 0.95rem; }
+    .news-tag { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.15rem 0.65rem; border-radius: 50px; color: #fff; background: var(--accent-pink); }
+    .news-tag.paper { background: var(--accent-red); }
+    .news-tag.code { background: #3D3D5B; }
+    .news-tag.stay { background: #7A5C8E; }
+    .news-tag.talk { background: var(--accent-pink); }
+    .news-tag.award { background: #A0742A; }
+    .news-text { font-size: 1.02rem; }
+    .news-text a { color: var(--accent-red); font-weight: 600; }
+    .news-links { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .mini-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 2px solid var(--accent-pink); color: var(--text-main); background: rgba(255,255,255,0.6); transition: all 0.2s ease; }
+    .mini-btn:hover { background: var(--accent-pink); color: #fff; }
+    .mini-btn.dark { border-color: #3D3D5B; }
+    .mini-btn.dark:hover { background: #3D3D5B; }
+    .show-more { margin: 0.5rem 0 0 0; }
+
+    .side-box { background: rgba(255,255,255,0.45); border-radius: 20px; padding: 1.6rem 1.7rem; margin-bottom: 1.6rem; }
+    .side-box h3 { font-family: var(--font-heading); color: var(--accent-red); font-size: 1.3rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .oss-box { background: #3D3D5B; color: #F3F1EC; }
+    .oss-box h3 { color: #fff; }
+    .oss-box p { color: #E2DFF0; font-size: 0.98rem; margin-bottom: 1rem; }
+    .gh-btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.6rem 1.3rem; border-radius: 50px; background: var(--pink-stripe); color: #fff; font-weight: 700; text-decoration: none; transition: all 0.2s ease; }
+    .gh-btn:hover { background: var(--accent-pink); transform: translateY(-2px); }
+    .oss-mini { display: block; text-decoration: none; color: inherit; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 0.7rem 0.9rem; margin-bottom: 0.6rem; transition: background 0.2s ease; }
+    .oss-mini:hover { background: rgba(255,255,255,0.18); }
+    .oss-mini strong { color: #fff; display: flex; align-items: center; gap: 0.45rem; }
+    .oss-mini span { font-size: 0.88rem; color: #D7D3E6; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.8rem; }
+    .stat { background: rgba(255,255,255,0.55); border-radius: 14px; padding: 0.8rem 1rem; text-align: center; }
+    .stat b { display: block; font-family: var(--font-heading); font-size: 1.9rem; color: var(--accent-red); line-height: 1.1; }
+    .stat span { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .interests { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .interests span { background: rgba(255,255,255,0.6); border: 1px solid var(--card-border); border-radius: 50px; padding: 0.25rem 0.8rem; font-size: 0.88rem; font-weight: 600; }
+
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.3rem; }
+    .repo-card { background: rgba(255,255,255,0.5); border-radius: 18px; padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; border-top: 5px solid #3D3D5B; transition: transform 0.2s ease, background 0.2s ease; }
+    .repo-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.7); }
+    .repo-name { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .repo-desc { font-size: 0.98rem; flex-grow: 1; }
+    .repo-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .repo-tags span { font-size: 0.78rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 50px; background: rgba(61,61,91,0.1); color: #3D3D5B; }
+    .repo-paper { font-size: 0.88rem; color: var(--text-muted); font-style: italic; }
+    .pub-code { margin-top: 0.6rem; }
+
+    .pub-award { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0.35rem 0 0.2rem; padding: 0.2rem 0.75rem; border-radius: 50px; background: rgba(160,116,42,0.14); color: #8A5F1A; font-weight: 700; font-size: 0.88rem; }
+    .pub-item.flash { animation: pubFlash 2.2s ease; }
+    @keyframes pubFlash { 0%,40% { box-shadow: 0 0 0 4px var(--accent-pink); background: rgba(255,255,255,0.85); } 100% { box-shadow: 0 0 0 0 transparent; } }
+    .news-photo { margin-top: 0.8rem; width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; cursor: zoom-in; display: block; transition: filter 0.2s ease; }
+    .news-photo:hover { filter: brightness(1.05); }
+    .lightbox { position: fixed; inset: 0; background: rgba(20,16,30,0.85); display: none; align-items: center; justify-content: center; z-index: 9999; cursor: zoom-out; padding: 2rem; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+
   </style>
 </head>
 <body>
@@ -590,6 +655,7 @@
             <a href="mailto:almorav@ing.uc3m.es" class="social-btn"><i class="fa-solid fa-envelope"></i> Contact UC3M</a>
             <a href="mailto:aliciamora2@gmail.com" class="social-btn"><i class="fa-solid fa-envelope"></i> Personal Email</a>
             <a href="https://www.linkedin.com/in/alicia-mora-velasco-94ab27386/" target="_blank" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/aliciamora2" target="_blank" class="social-btn"><i class="fa-brands fa-github"></i> GitHub · Open Code</a>
           </div>
         </div>
       </div>
@@ -597,7 +663,10 @@
 
     <!-- Navigation Tabs -->
     <div class="tabs-nav">
-      <button class="tab-btn active" onclick="openTab('experience', event)">
+      <button class="tab-btn active" onclick="openTab('home', event)">
+        <i class="fa-solid fa-house"></i> Home &amp; News
+      </button>
+      <button class="tab-btn" onclick="openTab('experience', event)">
         <i class="fa-solid fa-user-graduate"></i> Academic Record
       </button>
 
@@ -612,10 +681,61 @@
       <button class="tab-btn" onclick="openTab('teaching', event)">
         <i class="fa-solid fa-bullhorn"></i> Teaching & Outreach
       </button>
+      <button class="tab-btn" onclick="openTab('code', event)">
+        <i class="fa-brands fa-github"></i> Open Source
+      </button>
+    </div>
+
+
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" alt=""></div>
+
+    <!-- Tab 0: Home (News + Open Source highlights) -->
+    <div id="home" class="tab-content active card-frame">
+      <div class="home-grid">
+        <div>
+          <h2 class="section-title"><i class="fa-solid fa-newspaper"></i> Latest News</h2>
+          <ul class="news-list" id="news-list"></ul>
+          <button class="filter-btn show-more" id="news-more" onclick="toggleNews()">Show all news</button>
+        </div>
+        <aside>
+          <div class="side-box oss-box">
+            <h3><i class="fa-brands fa-github"></i> Open-Source Code</h3>
+            <p>The code behind my research is openly available on GitHub: mapping, navigation, simulation and LLM-based scene understanding for assistive robots.</p>
+            <div id="oss-featured"></div>
+            <a href="https://github.com/aliciamora2" target="_blank" class="gh-btn" style="margin-top: 0.4rem;"><i class="fa-brands fa-github"></i> Explore my repositories</a>
+          </div>
+          <div class="side-box">
+            <h3><i class="fa-solid fa-chart-simple"></i> At a Glance</h3>
+            <div class="stats">
+              <div class="stat"><b id="stat-pubs">–</b><span>Publications</span></div>
+              <div class="stat"><b id="stat-journals">–</b><span>Journal papers &amp; chapters</span></div>
+              <div class="stat"><b id="stat-stays">–</b><span>International research stays</span></div>
+              <div class="stat"><b id="stat-repos">–</b><span>Open-source repos</span></div>
+            </div>
+          </div>
+          <div class="side-box">
+            <h3><i class="fa-solid fa-lightbulb"></i> Research Interests</h3>
+            <div class="interests">
+              <span>Assistive robotics</span><span>Semantic mapping</span><span>Social navigation</span>
+              <span>Scene understanding</span><span>LLMs for robotics</span><span>Human-robot interaction</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Tab: Open Source -->
+    <div id="code" class="tab-content card-frame">
+      <h2 class="section-title"><i class="fa-brands fa-github"></i> Open-Source Code</h2>
+      <p class="bio-text">I believe research should be reproducible. Here you can find the code released with my papers. Feel free to use it, open issues or get in touch.</p>
+      <div class="repo-grid" id="repo-grid"></div>
+      <div style="margin-top: 2rem; text-align: center;">
+        <a href="https://github.com/aliciamora2" target="_blank" class="gh-btn"><i class="fa-brands fa-github"></i> See all repositories on GitHub</a>
+      </div>
     </div>
 
     <!-- Tab 1: Academic Record (2-Column Layout with Central Timeline) -->
-    <div id="experience" class="tab-content active card-frame">
+    <div id="experience" class="tab-content card-frame">
       <h2 class="section-title"><i class="fa-solid fa-user-graduate"></i> Academic Journey & Achievements</h2>
       
       <div class="academic-timeline-container">
@@ -781,7 +901,7 @@
       <div id="section-journals" class="pub-section">
         <h3 class="subsection-title"><i class="fa-solid fa-book-bookmark"></i> Journal Publications & Book Chapters</h3>
 
-        <div class="item-card pub-item" data-venue="journal" data-author="lead" data-scope="international">
+        <div class="item-card pub-item" id="pub-scirep2026" data-venue="journal" data-author="lead" data-scope="international">
           <div class="item-title">Object-aware semantic mapping using probability density functions for indoor relocalization and path planning</div>
           <div class="item-authors"><strong>A. Mora</strong>, A. Mendez, L. Moreno, R. Barber</div>
           <div class="item-venue">Scientific Reports, Nature, vol. 16, no. 14, p. 9450, 2026</div>
@@ -867,31 +987,54 @@
       <div id="section-conferences" class="pub-section">
         <h3 class="subsection-title"><i class="fa-solid fa-users-rectangle"></i> Conference Proceedings</h3>
 
-      <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+      <div class="item-card pub-item" id="pub-robot2026" data-venue="conference" data-author="lead" data-scope="international">
+          <div class="item-title">Uncertainty-Driven Disambiguation in Object-Goal Robot Navigation Using Shannon Entropy</div>
+          <div class="item-authors"><strong>A. Mora</strong>, L. Lishan, N. Fernández, R. Barber</div>
+          <div class="item-venue">9th Iberian Robotics Conference (ROBOT 2026), Barcelona, Spain, 2026</div>
+          <!-- When the DOI is available, add:
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/XXXX" target="_blank" rel="noopener noreferrer">XXXX</a>
+  </div> -->
+        </div>
+
+        <div class="item-card pub-item" id="pub-ja2026" data-venue="conference" data-author="lead" data-scope="national">
+          <div class="item-title">Memoria episódica jerárquica para razonamiento espacial en robots asistenciales</div>
+          <div class="item-authors"><strong>A. Mora</strong>, L. Lishan, G. Espinoza, L. Moreno, R. Barber</div>
+          <div class="item-venue">XLVII Jornadas de Automática, Córdoba, Spain, 2026</div>
+          <div class="pub-award"><i class="fa-solid fa-trophy"></i> Best Paper Award, CEA Robotics Thematic Group</div>
+          <!-- When the DOI is available, add:
+          <div class="item-doi">
+    DOI: <a href="https://doi.org/XXXX" target="_blank" rel="noopener noreferrer">XXXX</a>
+  </div> -->
+        </div>
+
+      <div class="item-card pub-item" id="pub-cea-llm" data-venue="conference" data-author="coauthor" data-scope="national">
           <div class="item-title">LLMs con razonamiento para tareas asistivas en entornos domésticos</div>
           <div class="item-authors">F. Proctor, <strong>A. Mora</strong>, A. Prados, G. Espinoza, L. Moreno, S. Garrido</div>
           <div class="item-venue">Simposio CEA de Robótica, Bioingeniería, Visión Artificial y Automática Marina 2026 </div>
+          <div class="pub-award"><i class="fa-solid fa-trophy"></i> First Prize, CEA Robotics Group</div>
           <div class="item-doi">
     DOI: <a href="https://doi.org/10.64117/simposioscea.v2i2.210" target="_blank" rel="noopener noreferrer">10.64117/simposioscea.v2i2.210</a>
   </div>
         </div>
         
-        <div class="item-card pub-item" data-venue="conference" data-author="coauthor" data-scope="national">
+        <div class="item-card pub-item" id="pub-cea-patrol" data-venue="conference" data-author="coauthor" data-scope="national">
           <div class="item-title">Patrullaje y detección autónoma de caídas mediante el robot asistencial ADAM</div>
           <div class="item-authors">L. Lishan, F. Proctor, <strong>A. Mora</strong>, A. Mendez, S. Garrido, R. Barber</div>
           <div class="item-venue">Simposio CEA de Robótica, Bioingeniería, Visión Artificial y Automática Marina 2026 </div>
+          <div class="pub-award"><i class="fa-solid fa-medal"></i> Accésit Award for Best Paper</div>
           <div class="item-doi">
     DOI: <a href="https://doi.org/10.64117/simposioscea.v2i2.206" target="_blank" rel="noopener noreferrer">10.64117/simposioscea.v2i2.206</a>
   </div>
         </div>
         
-        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+        <div class="item-card pub-item" id="pub-roman2026" data-venue="conference" data-author="lead" data-scope="international">
           <div class="item-title">Situated Intent Alignment for Grounded Goal Evaluation in Assistive Robots</div>
           <div class="item-authors"><strong>A. Mora</strong>, G. Rauso, R. Caccavale, A. Finzi, R. Barber</div>
           <div class="item-venue">35th IEEE International Conference on Robot and Human Interactive Communication (RO-MAN 2026) (in press)</div>
         </div>
 
-        <div class="item-card pub-item" data-venue="conference" data-author="lead" data-scope="international">
+        <div class="item-card pub-item" id="pub-ecmr2025" data-venue="conference" data-author="lead" data-scope="international">
           <div class="item-title">Bridging Perception and User Needs: Semantic Mapping with Grounded Interpretation using a Dual-Embeddings Approach</div>
           <div class="item-authors"><strong>A. Mora</strong>, R. Barber, S. Garrido, L. Moreno</div>
           <div class="item-venue">2025 European Conference on Mobile Robots (ECMR), Padua, Italy, 2025</div>
@@ -1389,6 +1532,114 @@
         sectionConferences.style.display = 'block';
       }
     }
+
+    /* =====================================================================
+       NEWS: to add a news item, copy one entry and paste it at the TOP.
+       type: 'paper' | 'code' | 'talk' | 'stay' | 'award'
+       links (optional): [{label:'Paper', url:'https://...', icon:'fa-solid fa-file-lines'},
+                          {label:'Code',  url:'https://github.com/...', icon:'fa-brands fa-github', dark:true}]
+       ===================================================================== */
+    const NEWS = [
+      // { date: 'Mon YYYY', type: 'talk', text: 'I successfully defended my PhD thesis <em>"Indoor Scene Understanding for Assistive Robots in Human-Populated Environments"</em> at UC3M.' },
+      { date: 'Nov 2026', type: 'talk', img: 'img/news/robot2026.jpg', pub: 'pub-robot2026',
+        text: 'I attended the <strong>9th Iberian Robotics Conference (ROBOT 2026)</strong>, held in Barcelona from 18 to 20 November, where I gave an oral presentation of our new work <em>"Uncertainty-Driven Disambiguation in Object-Goal Robot Navigation Using Shannon Entropy"</em>.' },
+      { date: 'Sep 2026', type: 'award', img: 'img/news/ja2026.jpg', pub: 'pub-ja2026',
+        text: 'At the <strong>Jornadas de Automática 2026</strong> (Córdoba, 2–4 September), organized by the Spanish Automation Committee (CEA), I presented <em>"Memoria episódica jerárquica para razonamiento espacial en robots asistenciales"</em> in the poster session and in an oral talk. The paper received the <strong>Best Paper Award of the CEA Robotics Thematic Group</strong>!' },
+      { date: 'Aug 2026', type: 'talk', img: 'img/news/roman2026.jpg', pub: 'pub-roman2026',
+        text: 'I presented our paper <em>"Situated Intent Alignment for Grounded Goal Evaluation in Assistive Robots"</em>, joint work with PRISMA Lab (Università di Napoli Federico II), at <strong>IEEE RO-MAN 2026</strong> in Kitakyushu, Japan.' },
+      { date: '2026', type: 'paper', pub: 'pub-scirep2026',
+        text: 'Our paper <em>"Object-aware semantic mapping using probability density functions for indoor relocalization and path planning"</em> is out in <strong>Scientific Reports</strong>.',
+        links: [{ label: 'Read the paper', url: 'https://doi.org/10.1038/s41598-026-40498-3', icon: 'fa-solid fa-arrow-up-right-from-square' }] },
+      { date: '2026', type: 'award', pub: 'pub-cea-llm',
+        text: 'Two awards at the <strong>Simposio CEA de Robótica 2026</strong> for work done by our master\'s students during their stay in our group: <em>"LLMs con razonamiento para tareas asistivas en entornos domésticos"</em> won the <strong>First Prize of the Robotics Group</strong>, and <em>"Patrullaje y detección autónoma de caídas mediante el robot asistencial ADAM"</em> received the <strong>Accésit Award for Best Paper</strong>.' },
+      { date: 'Sep–Dec 2025', type: 'stay', text: 'Research stay at <strong>KTH Royal Institute of Technology</strong> (Stockholm, Sweden).' },
+      { date: '2025', type: 'paper', pub: 'pub-ecmr2025',
+        text: '<em>"Bridging Perception and User Needs: Semantic Mapping with Grounded Interpretation using a Dual-Embeddings Approach"</em> presented at <strong>ECMR 2025</strong>.' },
+      { date: 'Sep–Dec 2024', type: 'stay', text: 'Research stay at the <strong>Università di Napoli Federico II</strong> (Naples, Italy).' },
+    ];
+    const NEWS_VISIBLE = 5;
+
+    /* =====================================================================
+       REPOSITORIES: one entry per repo. featured:true -> also shown on Home.
+       Replace the [placeholders] with your real repositories.
+       ===================================================================== */
+    const REPOS = [
+      { name: 'context-aware-personalization', url: 'https://github.com/aliciamora2/context-aware-personalization', featured: true,
+        desc: 'Personalization of robot behavior based on natural language user feedback.', tags: ['Python', 'LLMs', 'Personalization', 'MIT License'], paper: '' },
+      { name: 'semanticLoc', url: 'https://github.com/aliciamora2/semanticLoc', featured: true,
+        desc: 'A Differential Evolution based semantic localization approach.', tags: ['Python', 'Localization'], paper: '' },
+      { name: 'workspaceNav', url: 'https://github.com/aliciamora2/workspaceNav', featured: true,
+        desc: 'Selecting the most appropriate workspace given a command in natural language.', tags: ['Python', 'Natural language', 'Navigation'], paper: '' },
+      { name: 'SocialNav', url: 'https://github.com/aliciamora2/SocialNav', featured: false,
+        desc: 'Social navigation including a topo-geometric planner with a door-crossing strategy.', tags: ['MATLAB', 'Social navigation'], paper: '' },
+      { name: 'volumetricAndGlassMapping', url: 'https://github.com/aliciamora2/volumetricAndGlassMapping', featured: false,
+        desc: 'Volumetric mapping with detection of glass surfaces.', tags: ['MATLAB', 'Mapping'], paper: '' },
+      { name: 'mapSegmentation', url: 'https://github.com/aliciamora2/mapSegmentation', featured: false,
+        desc: 'Grid map room segmentation based on direct and inverse Voronoi diagrams.', tags: ['MATLAB', 'Mapping'], paper: '' },
+      { name: 'skeletonMarkers', url: 'https://github.com/aliciamora2/skeletonMarkers', featured: false,
+        desc: 'A ROS skeleton detector and marker publisher.', tags: ['Python', 'ROS'], paper: '' },
+      { name: 'robotPathPlanners', url: 'https://github.com/aliciamora2/robotPathPlanners', featured: false,
+        desc: 'MATLAB app for teaching path planning.', tags: ['MATLAB', 'Teaching'], paper: '' },
+    ];
+    const TAG_INFO = {
+      paper: { label: 'Paper', icon: 'fa-solid fa-file-lines' },
+      code:  { label: 'Code release', icon: 'fa-brands fa-github' },
+      talk:  { label: 'Talk / Event', icon: 'fa-solid fa-microphone' },
+      stay:  { label: 'Research stay', icon: 'fa-solid fa-plane-departure' },
+      award: { label: 'Award', icon: 'fa-solid fa-trophy' },
+    };
+    function renderNews(showAll) {
+      const list = document.getElementById('news-list');
+      list.innerHTML = NEWS.slice(0, showAll ? NEWS.length : NEWS_VISIBLE).map(n => {
+        const t = TAG_INFO[n.type] || TAG_INFO.talk;
+        const pubBtn = n.pub ? `<a class="mini-btn" href="#${n.pub}" onclick="goToPub('${n.pub}'); return false;"><i class="fa-solid fa-book-open"></i> See in Publications</a>` : '';
+        const photo = n.img ? `<img class="news-photo" src="${n.img}" alt="" loading="lazy" onclick="openLightbox(this.src)">` : '';
+        const links = pubBtn + (n.links || []).map(l => `<a class="mini-btn ${l.dark ? 'dark' : ''}" href="${l.url}" target="_blank" rel="noopener noreferrer"><i class="${l.icon}"></i> ${l.label}</a>`).join('');
+        return `<li class="news-item"><div class="news-meta"><span class="news-date">${n.date}</span><span class="news-tag ${n.type}"><i class="${t.icon}"></i> ${t.label}</span></div><div class="news-text">${n.text}</div>${photo}${links ? `<div class="news-links">${links}</div>` : ''}</li>`;
+      }).join('');
+      const more = document.getElementById('news-more');
+      more.style.display = NEWS.length > NEWS_VISIBLE ? 'inline-block' : 'none';
+      more.textContent = showAll ? 'Show fewer' : 'Show all news';
+    }
+    function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+    function goToPub(id) {
+      const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => (b.getAttribute('onclick') || '').includes("'publications'"));
+      openTab('publications', { currentTarget: btn });
+      const el = document.getElementById(id);
+      if (!el) return;
+      document.querySelectorAll('.filter-btn').forEach(f => {
+        const oc = f.getAttribute('onclick') || '';
+        if (/set(Venue|Author|Scope)Filter\('all'/.test(oc)) f.click();
+      });
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    }
+    let newsExpanded = false;
+    function toggleNews() { newsExpanded = !newsExpanded; renderNews(newsExpanded); }
+
+    function renderRepos() {
+      const card = r => `<div class="repo-card"><div class="repo-name"><i class="fa-brands fa-github"></i> ${r.name}</div><div class="repo-desc">${r.desc}</div>${r.paper ? `<div class="repo-paper"><i class="fa-solid fa-book-bookmark"></i> ${r.paper}</div>` : ''}<div class="repo-tags">${(r.tags || []).map(t => `<span>${t}</span>`).join('')}</div><div><a class="mini-btn dark" href="${r.url}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> View code</a></div></div>`;
+      document.getElementById('repo-grid').innerHTML = REPOS.map(card).join('');
+      document.getElementById('oss-featured').innerHTML = REPOS.filter(r => r.featured).map(r =>
+        `<a class="oss-mini" href="${r.url}" target="_blank" rel="noopener noreferrer"><strong><i class="fa-solid fa-code"></i> ${r.name}</strong><span>${r.desc}</span></a>`).join('');
+      document.getElementById('stat-repos').textContent = REPOS.length;
+    }
+
+    /* Publications: add data-code="https://github.com/..." to any .pub-item to show a Code button */
+    function addCodeButtons() {
+      document.querySelectorAll('.pub-item[data-code]').forEach(item => {
+        const d = document.createElement('div'); d.className = 'pub-code';
+        d.innerHTML = `<a class="mini-btn dark" href="${item.dataset.code}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a>`;
+        item.appendChild(d);
+      });
+    }
+    function renderStats() {
+      document.getElementById('stat-pubs').textContent = document.querySelectorAll('.pub-item').length;
+      document.getElementById('stat-journals').textContent = document.querySelectorAll('.pub-item[data-venue="journal"]').length;
+    }
+    renderNews(false); renderRepos(); addCodeButtons(); renderStats();
+    document.getElementById('stat-stays').textContent = document.querySelectorAll('.stay-block').length;
   </script>
 
 </body>
